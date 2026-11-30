@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://csantiagomedina.goatcounter.com; connect-src https://csantiagomedina.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1894,5 +1894,23 @@ var q=(location.search.match(/[?&]lang=(en|es)/)||[])[1];if(q)saved=q;
 setLang(saved);
 })();
 </script>
+<script>
+(function(){
+  var last='';
+  function send(){
+    var gc=window.goatcounter; if(!gc||!gc.count) return;
+    var pg=document.querySelector('.page:not([hidden])'), sec=pg?pg.getAttribute('data-page'):'inicio',
+        en=document.documentElement.lang==='en', path='/cv/'+(sec==='inicio'?'':sec)+(en?'?lang=en':'');
+    if(path===last) return; last=path;
+    gc.count({path:path,title:(sec==='inicio'?'bio':sec)+(en?' (EN)':'')});
+  }
+  window.__gcSend=send;
+  var ps=document.querySelectorAll('.page'), t0;
+  var mo=new MutationObserver(function(){clearTimeout(t0);t0=setTimeout(send,300)});
+  ps.forEach(function(p){mo.observe(p,{attributes:true,attributeFilter:['hidden']})});
+  new MutationObserver(function(){clearTimeout(t0);t0=setTimeout(send,300)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+<script data-goatcounter="https://csantiagomedina.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js" onload="window.__gcSend&&window.__gcSend()"></script>
 </body>
 </html>
