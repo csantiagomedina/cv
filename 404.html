@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Página no encontrada · Carlos Santiago</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://csantiagomedina.github.io/cv/">
+<script>
+(function(){
+  var map={'':'','inicio':'','bio':'','home':'',
+    'experiencia':'experiencia','experience':'experiencia','exp':'experiencia',
+    'educacion':'educacion','education':'educacion','certificaciones':'educacion','certifications':'educacion','cursos':'educacion','courses':'educacion',
+    'servicios':'servicios','services':'servicios',
+    'plataformas':'plataformas','platforms':'plataformas',
+    'proyectos':'proyectos','projects':'proyectos'};
+  var p=location.pathname.replace(/^\/cv\/?/i,'').replace(/\/+$/,'').split('/')[0]||'';
+  try{p=decodeURIComponent(p)}catch(e){}
+  p=p.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  var sec=map.hasOwnProperty(p)?map[p]:'';
+  var hash=sec?'#'+sec:location.hash;
+  location.replace('/cv/'+location.search+hash);
+})();
+</script>
+<meta http-equiv="refresh" content="1; url=/cv/">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px system-ui,sans-serif;background:#0b1220;color:#e8eef5}a{color:#64a6ff}</style>
+</head>
+<body>
+<p>Redirigiendo a <a href="/cv/">csantiagomedina.github.io/cv</a>…</p>
+</body>
+</html>
