@@ -712,7 +712,7 @@ function mixOpts(m){const p=shuffle([0,1,2,3]);return Object.assign({},m,{o:p.ma
 let S={set:[],ans:[],shown:[],labs:[],cur:0,mode:"eval",finished:false,src:"",sel:"SW1"};
 let layout="w",armedF=false,armedR=false,ctl=null;
 function bankSet(){const out=[];for(let d=0;d<5;d++){const lab=LABN[d]?shuffle(BL.filter(x=>x.d===d))[0]:null;const m=shuffle(BM.filter(x=>x.d===d&&(!lab||x.t!==lab.t))).slice(0,NUM[d]-(lab?1:0)).map(x=>Object.assign({kind:"mcq"},mixOpts(x)));out.push(...m);if(lab)out.push(Object.assign({kind:"lab"},clone(lab)))}return out}
-function loadSet(set,src){S.set=set;S.ans=set.map(()=>null);S.shown=set.map(()=>false);S.labs=set.map(q=>q.kind==="lab"?newLab(q):null);S.cur=0;S.finished=false;S.src=src;S.sel=firstDev(set[0]);armedF=false;$("finish").textContent="Terminar evaluación";save()}
+function loadSet(set,src){S.set=set;S.ans=set.map(()=>null);S.shown=set.map(()=>false);S.lock=set.map(()=>false);S.labs=set.map(q=>q.kind==="lab"?newLab(q):null);S.cur=0;S.finished=false;S.src=src;S.sel=firstDev(set[0]);armedF=false;$("finish").textContent="Terminar evaluación";save()}
 const firstDev=q=>q.kind==="lab"?q.dev:Object.keys(q.ex||{})[0]||(q.hl&&q.hl[0])||"SW1";
 const answered=i=>S.set[i].kind==="lab"?S.labs[i].log.length>0:S.ans[i]!==null;
 const correct=i=>S.set[i].kind==="lab"?checkLab(S.set[i],S.labs[i]):S.ans[i]===S.set[i].a;
@@ -762,9 +762,9 @@ function render(){
     else if(S.mode==="eval")fb=`<div class="fb note"><b>Se califica la configuración final</b>Trabaja en la consola de ${ESC(q.dev)}. Puedes usar show para verificar.</div>`;
   }else{
     const a=S.ans[i];
-    $("body").innerHTML=`<div class="opts">${q.o.map((t,k)=>{let c="";if(rv){if(k===q.a)c="ok";else if(k===a)c="bad"}else if(k===a)c="pick";return `<button class="opt ${c}" data-i="${k}" ${rv?"disabled":""}><span class="k">${L4[k]}</span><span>${ESC(t)}</span></button>`}).join("")}</div>`;
+    $("body").innerHTML=`<div class="opts">${q.o.map((t,k)=>{let c="";if(rv){if(k===q.a)c="ok";else if(k===a)c="bad"}else if(k===a)c="pick";return `<button class="opt ${c}" data-i="${k}" ${rv||(S.lock&&S.lock[i])?"disabled":""}><span class="k">${L4[k]}</span><span>${ESC(t)}</span></button>`}).join("")}</div>`;
     if(rv){if(a===null)fb=`<div class="fb sol"><b>${S.finished?"Sin responder. ":""}Respuesta: ${L4[q.a]}</b><span class="why"><i>Por qué es correcta:</i> ${ESC(q.e)}</span></div>`;else if(a===q.a)fb=`<div class="fb ok"><b>Correcto: ${L4[a]}</b><span class="why"><i>Por qué es correcta:</i> ${ESC(q.e)}</span></div>`;else fb=`<div class="fb bad"><b>Incorrecto: elegiste ${L4[a]}</b><span class="why"><i>Por qué está mal:</i> ${ESC((q.w&&q.w[a])||"No corresponde a lo que muestra la salida del equipo.")}</span><span class="why"><i>La correcta es ${L4[q.a]}:</i> ${ESC(q.e)}</span></div>`}
-    else if(S.mode==="eval"&&a!==null)fb=`<div class="fb note"><b>Respuesta guardada: ${L4[a]}</b>Puedes cambiarla hasta terminar.</div>`;
+    else if(S.mode==="eval"&&a!==null)fb=(S.lock&&S.lock[i])?`<div class="fb note"><b>Respuesta bloqueada: ${L4[a]}</b>Ya la respondiste en modo Práctica.</div>`:`<div class="fb note"><b>Respuesta guardada: ${L4[a]}</b>Puedes cambiarla hasta terminar.</div>`;
   }
   $("fb").innerHTML=fb;
   topo();consola();
@@ -882,7 +882,7 @@ async function nuevoSet(){
 
 /* ---------- eventos ---------- */
 $("dchips").addEventListener("click",e=>{const t=e.target.closest(".dchip");if(!t)return;const k=S.set.findIndex(q=>q.d===+t.dataset.d);if(k>=0)go(k)});
-$("body").addEventListener("click",e=>{const o=e.target.closest(".opt");if(o&&!o.disabled){S.ans[S.cur]=+o.dataset.i;render();save();return}
+$("body").addEventListener("click",e=>{const o=e.target.closest(".opt");if(o&&!o.disabled){if(S.lock&&S.lock[S.cur])return;S.ans[S.cur]=+o.dataset.i;if(S.mode==="prac"){S.lock=S.lock||S.set.map(()=>false);S.lock[S.cur]=true}render();save();return}
   if(e.target.id==="verify"){const st=S.labs[S.cur];st.ver=checkLab(S.set[S.cur],st);render();save()}
   if(e.target.id==="golab"){S.sel=S.set[S.cur].dev;render();$("cli").focus()}});
 $("dots").addEventListener("click",e=>{const d=e.target.closest(".dot");if(d)go(+d.dataset.i)});
@@ -907,14 +907,14 @@ $("cli").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();c
 $("keys").addEventListener("click",e=>{const b=e.target.closest("button");if(b)cliKey(b.dataset.k)});
 $("prev").onclick=()=>{if(S.cur>0)go(S.cur-1)};
 $("next").onclick=()=>go(S.cur<S.set.length-1?S.cur+1:0);
-$("sol").onclick=()=>{S.shown[S.cur]=true;render();save()};
+$("sol").onclick=()=>{S.shown[S.cur]=true;S.lock=S.lock||S.set.map(()=>false);S.lock[S.cur]=true;render();save()};
 $("mEval").onclick=()=>{S.mode="eval";render();save()};
-$("mPrac").onclick=()=>{S.mode="prac";render();save()};
+$("mPrac").onclick=()=>{S.mode="prac";S.lock=S.lock||S.set.map(()=>false);S.ans.forEach((a,k)=>{if(a!==null)S.lock[k]=true});render();save()};
 $("cand").addEventListener("input",save);
 $("finish").onclick=()=>{const left=S.set.filter((x,k)=>!answered(k)).length;if(left&&!armedF){armedF=true;$("finish").textContent=`Faltan ${left}. Pulsa otra vez`;setTimeout(()=>{armedF=false;if(!S.finished)$("finish").textContent="Terminar evaluación"},4000);return}S.finished=true;armedF=false;$("finish").textContent="Evaluación terminada";render();save();window.scrollTo({top:0,behavior:"smooth"})};
 $("reset").onclick=()=>{const any=S.set.some((x,k)=>answered(k));if(any&&!S.finished&&!armedR){armedR=true;$("reset").classList.add("armed");$("rl").textContent="¿Descartar respuestas? Pulsa otra vez";setTimeout(()=>{armedR=false;$("reset").classList.remove("armed");$("rl").textContent=typeof claude==="undefined"?"Nuevo set aleatorio":"Nuevo set con IA"},4000);return}armedR=false;$("reset").classList.remove("armed");$("rl").textContent=typeof claude==="undefined"?"Nuevo set aleatorio":"Nuevo set con IA";nuevoSet()};
 $("stop").onclick=()=>{if(ctl)ctl.abort()};
-document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,.node"))return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();const q=S.set[S.cur];const k="abcd".indexOf(e.key.toLowerCase());if(q.kind!=="lab"&&k>=0&&!reveal(S.cur)){S.ans[S.cur]=k;render();save()}});
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,.node"))return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();const q=S.set[S.cur];const k="abcd".indexOf(e.key.toLowerCase());if(q.kind!=="lab"&&k>=0&&!reveal(S.cur)&&!(S.lock&&S.lock[S.cur])){S.ans[S.cur]=k;render();save()}});
 function pickLay(){const b=$("topo"),w=b.clientWidth,h=b.clientHeight;if(w<520)return "n";if(!h||h<180)return "w";const r=w/h,C={w:630/485,h:840/372,n:360/452};let best="w",bd=9;for(const k in C){const d=Math.abs(Math.log(r/C[k]));if(d<bd){bd=d;best=k}}return best}
 const ro=new ResizeObserver(()=>{const nl=pickLay();if(nl!==layout){layout=nl;topo()}});ro.observe($("topo"));
 function fit(){const g=document.querySelector(".grid");if(innerWidth<1280){g.style.removeProperty("--gh");return}const t=g.getBoundingClientRect().top+scrollY;g.style.setProperty("--gh",Math.max(560,Math.round(innerHeight-t-12))+"px")}
