@@ -1,5 +1,5 @@
 /* Service worker de CASMITPro / CV de Carlos Santiago: permite instalar la app y abrirla sin conexión */
-const CACHE='casmitpro-v1';
+const CACHE='casmitpro-v2';
 const CORE=['./','index.html','simulador/','simulador/index.html','site.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','favicon-32.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
