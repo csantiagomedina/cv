@@ -3,7 +3,7 @@
   "name": "CASMITPro",
   "short_name": "CASMITPro",
   "description": "Especialista en Redes, Alta Disponibilidad y Virtualización",
-  "start_url": "/cv/",
+  "start_url": "/cv/simulador/",
   "scope": "/cv/",
   "display": "standalone",
   "orientation": "any",
@@ -37,9 +37,9 @@
   ],
   "shortcuts": [
     {
-      "name": "Simulador CCNA",
-      "short_name": "Simulador",
-      "url": "/cv/simulador/",
+      "name": "Portafolio de Carlos Santiago",
+      "short_name": "Portafolio",
+      "url": "/cv/",
       "icons": [
         {
           "src": "icon-192.png?v=2",
