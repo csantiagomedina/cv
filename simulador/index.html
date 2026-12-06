@@ -203,6 +203,14 @@ a.brand{text-decoration:none;color:inherit;border-radius:10px}a.brand:hover b{te
 :root[data-theme="dark"] .soc::before{filter:none}
 @media(max-width:600px){.soc{bottom:62px}.soc::before{width:20px;background-size:13px}.soc a{width:40px;height:40px}.soc svg{width:17px;height:17px}}
 @media print{.soc{display:none}}
+.dlapp{display:none;position:fixed;right:0;bottom:120px;z-index:60;width:30px;height:40px;place-items:center;background:var(--accent);color:var(--card);border:1px solid var(--accent);border-right:0;border-radius:999px 0 0 999px;box-shadow:-4px 4px 14px rgba(0,0,0,.2);text-decoration:none}
+.is-android .dlapp{display:grid}
+.dlapp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-left:3px}
+.dlapp::after{content:"App Android";position:absolute;right:calc(100% + 8px);white-space:nowrap;font-size:12px;font-weight:600;color:var(--card);background:var(--accent);border-radius:8px;padding:5px 9px;opacity:0;pointer-events:none;transition:opacity .15s}
+.dlapp:hover::after,.dlapp:focus-visible::after{opacity:1}
+@media(max-width:600px){.dlapp{bottom:110px;width:24px}.dlapp svg{width:14px;height:14px;margin-left:2px}}
+@media print{.dlapp{display:none!important}}
+
 
 @media(max-width:600px){
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand ring" "ttl ttl" "chips chips";gap:10px 16px;align-items:center}
@@ -230,6 +238,12 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas
 .brand b{color:var(--accent)}
 .brand span{color:var(--muted)}
 </style>
+<script>
+(function(){var ua=navigator.userAgent,f=/[?&]apk-demo/.test(location.search),app=false;
+try{if(document.referrer.indexOf('android-app://')===0)sessionStorage.setItem('cs-app','1');app=sessionStorage.getItem('cs-app')==='1'}catch(e){}
+if(matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)app=true;
+if(f||(/Android/i.test(ua)&&!app))document.documentElement.classList.add('is-android');})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -966,6 +980,7 @@ render();
 }
 </script>
 
+<a class="dlapp" href="../app/CASMITPro.apk" download="CASMITPro.apk" title="Descargar app Android" aria-label="Descargar app Android"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a>
 <nav class="soc" aria-label="Redes sociales">
   <a href="https://www.youtube.com/@CASMITPro" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube"><svg  viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
   <a href="https://www.facebook.com/CASMITPro" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><svg  viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/></svg></a>
