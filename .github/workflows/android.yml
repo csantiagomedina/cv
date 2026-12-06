@@ -1,0 +1,54 @@
+name: App Android (APK/AAB)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Compilar APK y AAB (sin firmar)
+        run: ./gradlew --no-daemon assembleRelease bundleRelease
+
+      - name: Firmar con la llave de CASMITPro
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -e
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/casmitpro.keystore"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          VER=$(grep -oP "versionName '\K[^']+" app/build.gradle)
+          mkdir -p ../salida
+          "$BT/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/alineado.apk"
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/casmitpro.keystore" \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --ks-key-alias "$KEY_ALIAS" \
+            --out "../salida/CASMITPro-$VER.apk" "$RUNNER_TEMP/alineado.apk"
+          "$BT/apksigner" verify --print-certs "../salida/CASMITPro-$VER.apk" | grep -i sha-256
+          cp app/build/outputs/bundle/release/app-release.aab "../salida/CASMITPro-$VER.aab"
+          jarsigner -keystore "$RUNNER_TEMP/casmitpro.keystore" -storepass:env KEYSTORE_PASSWORD \
+            -keypass:env KEY_PASSWORD "../salida/CASMITPro-$VER.aab" "$KEY_ALIAS"
+          rm -f "$RUNNER_TEMP/casmitpro.keystore"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CASMITPro-android
+          path: salida/
+          retention-days: 30
