@@ -1007,11 +1007,6 @@ document.addEventListener('click',function(e){if(!th.contains(e.target))th.class
 s.addEventListener('click',function(e){if(e.target===s){s.classList.toggle('open');t&&t.classList.remove('open')}});
 document.addEventListener('click',function(e){if(!s.contains(e.target))s.classList.remove('open')});})();
 </script>
-<script>
-(function(){if(!document.documentElement.classList.contains('is-app')||!('Notification' in window))return;
-var asked=false;function ask(){if(asked||Notification.permission!=='default')return;asked=true;try{var r=Notification.requestPermission();if(r&&r.then)r.then(function(v){if(v==='default')asked=false})}catch(e){asked=false}}
-ask();['pointerdown','keydown'].forEach(function(t){addEventListener(t,ask,{passive:true})});})();
-</script>
 <script data-goatcounter="https://csantiagomedina.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js" onload="window.goatcounter&&goatcounter.count({path:'/cv/simulador/',title:'simulador CCNA'})"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("../sw.js",{scope:"/cv/"}).catch(function(){})});</script>
 </body>
