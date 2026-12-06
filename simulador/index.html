@@ -241,7 +241,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas
 </style>
 <script>
 (function(){var ua=navigator.userAgent,f=/[?&]apk-demo/.test(location.search),app=false;
-try{if(document.referrer.indexOf('android-app://')===0)sessionStorage.setItem('cs-app','1');app=sessionStorage.getItem('cs-app')==='1'}catch(e){}
+try{var av=new URLSearchParams(location.search).get('app');if(av){sessionStorage.setItem('cs-app','1');sessionStorage.setItem('cs-appver',av)}if(document.referrer.indexOf('android-app://')===0)sessionStorage.setItem('cs-app','1');app=sessionStorage.getItem('cs-app')==='1'}catch(e){}
 if(matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)app=true;
 if(f||(/Android/i.test(ua)&&!app))document.documentElement.classList.add('is-android');if(app)document.documentElement.classList.add('is-app');})();
 </script>
@@ -293,7 +293,8 @@ if(f||(/Android/i.test(ua)&&!app))document.documentElement.classList.add('is-and
     <div class="keys" id="keys"><button data-k="tab">Tab</button><button data-k="?">?</button><button data-k="up">↑</button><button data-k="down">↓</button><button data-k="cz">Ctrl+Z</button><button data-k="cls">Limpiar</button><small id="khint"></small></div>
   </section>
 </div>
-<p class="appver">CASMITPro App · v1.0.1</p>
+<p class="appver">CASMITPro App · v<span id="appv">1.0.1</span></p>
+<script>try{var v=sessionStorage.getItem("cs-appver");if(v&&/^[0-9.]{1,12}$/.test(v))document.getElementById("appv").textContent=v}catch(e){}</script>
 <p class="foot">Dominios y pesos del temario oficial <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf">CCNA 200-301 v2.0</a>: 25/25/20/20/10 %. Cada set: 16 de selección + 4 laboratorios con CLI. Equipos y salidas simulados. Contenido de CASMITPro · <a href="../" title="Ver portafolio">Carlos Santiago</a>.</p>
 </div>
 
