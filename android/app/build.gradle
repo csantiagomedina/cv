@@ -24,7 +24,7 @@ plugins {
 def twaManifest = [
     applicationId: 'edu.casmitpro.simulador',
     hostName: 'csantiagomedina.github.io', // The domain being opened in the TWA.
-    launchUrl: '/cv/simulador/?app=1.0.3', // The start path for the TWA. Must be relative to the domain.
+    launchUrl: '/cv/simulador/?app=1.0.4', // The start path for the TWA. Must be relative to the domain.
     name: 'CASMITPro', // The application name.
     launcherName: 'CASMITPro', // The name shown on the Android Launcher.
     themeColor: '#1565C0', // The color used for the status bar.
@@ -58,8 +58,8 @@ android {
         applicationId 'edu.casmitpro.simulador'
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 4
-        versionName '1.0.3'
+        versionCode 5
+        versionName '1.0.4'
 
         // The name for the application
         resValue "string", "appName", twaManifest.name
