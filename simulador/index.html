@@ -211,13 +211,6 @@ a.brand{text-decoration:none;color:inherit;border-radius:10px}a.brand:hover b{te
 .dlapp:hover::after,.dlapp:focus-visible::after{opacity:1}
 @media(max-width:600px){.dlapp{bottom:110px;width:24px}.dlapp svg{width:14px;height:14px;margin-left:2px}}
 @media print{.dlapp{display:none!important}}
-.exitbg{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:24px;background:rgba(0,0,0,.55)}
-.exitbg.on{display:grid}
-.exitbox{width:min(320px,100%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.exitbox h3{margin:0 0 6px;font-size:17px}.exitbox p{margin:0 0 16px;font-size:14px;color:var(--muted)}
-.exitbox .row{display:flex;gap:10px;justify-content:flex-end}
-.exitbox button{min-height:42px;padding:0 16px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
-.exitbox button.go{background:var(--accent);border-color:var(--accent);color:var(--card)}
 .backtoast{white-space:nowrap;position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:199;background:var(--ink);color:var(--card);font-size:13px;padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
 .backtoast.on{opacity:.92}
 
@@ -993,7 +986,6 @@ render();
 }
 </script>
 
-<div class="exitbg" id="exitbg" role="dialog" aria-modal="true" aria-labelledby="exitt"><div class="exitbox"><h3 id="exitt">¿Salir de CASMITPro?</h3><p id="exitp">Tus respuestas quedan guardadas en este teléfono.</p><div class="row"><button type="button" id="exitno">Cancelar</button><button type="button" class="go" id="exitgo">Salir</button></div></div></div>
 <div class="backtoast" id="backtoast">Presiona atrás otra vez para salir</div>
 <a class="dlapp" href="../app/CASMITPro.apk" download="CASMITPro-1.0.4.apk" title="Descargar app Android v1.0.4" aria-label="Descargar app Android v1.0.4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a>
 <nav class="soc" aria-label="Redes sociales">
@@ -1027,21 +1019,13 @@ setTimeout(ask,800);['pointerdown','keydown'].forEach(function(t){addEventListen
 </script>
 <script>
 (function(){if(!document.documentElement.classList.contains('is-app')||!history.pushState)return;
-var bg=document.getElementById('exitbg'),toast=document.getElementById('backtoast'),last=0,tt,leaving=false;
-function arm(){try{history.pushState({casmBack:1},'')}catch(e){}}
-function hideToast(){toast.classList.remove('on')}
-function close(){bg.classList.remove('on');arm()}
-arm();
-addEventListener('popstate',function(){if(leaving)return;
-  if(bg.classList.contains('on')){close();return}
-  var now=Date.now();
-  if(now-last<2200){hideToast();last=0;bg.classList.add('on');document.getElementById('exitno').focus();return}
-  last=now;arm();toast.classList.add('on');clearTimeout(tt);tt=setTimeout(hideToast,2200)});
-document.getElementById('exitno').onclick=close;
-bg.addEventListener('click',function(e){if(e.target===bg)close()});
-document.getElementById('exitgo').onclick=function(){leaving=true;bg.classList.remove('on');
-  try{window.close()}catch(e){}
-  setTimeout(function(){toast.textContent='Presiona atrás una vez más para cerrar';toast.classList.add('on');setTimeout(hideToast,2600)},350)};
+/* Chrome ignora las entradas de historial creadas sin interacción del usuario,
+   por eso se arma solo después de un toque. Primer atrás: aviso; segundo atrás: sale. */
+var toast=document.getElementById('backtoast'),armed=false,tt;
+function arm(){if(armed)return;try{history.pushState({casmBack:1},'');armed=true}catch(e){}}
+['pointerdown','keydown'].forEach(function(t){addEventListener(t,arm,{passive:true})});
+addEventListener('popstate',function(){if(!armed)return;armed=false;
+  toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2200)});
 })();
 </script>
 <script data-goatcounter="https://csantiagomedina.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js" onload="window.goatcounter&&goatcounter.count({path:'/cv/simulador/',title:'simulador CCNA'})"></script>
