@@ -207,10 +207,20 @@ a.brand{text-decoration:none;color:inherit;border-radius:10px}a.brand:hover b{te
 .dlapp{display:none;position:fixed;right:0;bottom:120px;z-index:60;width:30px;height:40px;place-items:center;background:var(--accent);color:var(--card);border:1px solid var(--accent);border-right:0;border-radius:999px 0 0 999px;box-shadow:-4px 4px 14px rgba(0,0,0,.2);text-decoration:none}
 .is-android .dlapp{display:grid}
 .dlapp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-left:3px}
-.dlapp::after{content:"App Android v1.0.3";position:absolute;right:calc(100% + 8px);white-space:nowrap;font-size:12px;font-weight:600;color:var(--card);background:var(--accent);border-radius:8px;padding:5px 9px;opacity:0;pointer-events:none;transition:opacity .15s}
+.dlapp::after{content:"App Android v1.0.4";position:absolute;right:calc(100% + 8px);white-space:nowrap;font-size:12px;font-weight:600;color:var(--card);background:var(--accent);border-radius:8px;padding:5px 9px;opacity:0;pointer-events:none;transition:opacity .15s}
 .dlapp:hover::after,.dlapp:focus-visible::after{opacity:1}
 @media(max-width:600px){.dlapp{bottom:110px;width:24px}.dlapp svg{width:14px;height:14px;margin-left:2px}}
 @media print{.dlapp{display:none!important}}
+.exitbg{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:24px;background:rgba(0,0,0,.55)}
+.exitbg.on{display:grid}
+.exitbox{width:min(320px,100%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.exitbox h3{margin:0 0 6px;font-size:17px}.exitbox p{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.exitbox .row{display:flex;gap:10px;justify-content:flex-end}
+.exitbox button{min-height:42px;padding:0 16px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.exitbox button.go{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.backtoast{white-space:nowrap;position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:199;background:var(--ink);color:var(--card);font-size:13px;padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.backtoast.on{opacity:.92}
+
 
 
 @media(max-width:600px){
@@ -293,7 +303,7 @@ if(f||(/Android/i.test(ua)&&!app))document.documentElement.classList.add('is-and
     <div class="keys" id="keys"><button data-k="tab">Tab</button><button data-k="?">?</button><button data-k="up">↑</button><button data-k="down">↓</button><button data-k="cz">Ctrl+Z</button><button data-k="cls">Limpiar</button><small id="khint"></small></div>
   </section>
 </div>
-<p class="appver">CASMITPro App · v<span id="appv">1.0.3</span></p>
+<p class="appver">CASMITPro App · v<span id="appv">1.0.4</span></p>
 <script>try{var v=sessionStorage.getItem("cs-appver");if(v&&/^[0-9.]{1,12}$/.test(v))document.getElementById("appv").textContent=v}catch(e){}</script>
 <p class="foot">Dominios y pesos del temario oficial <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf">CCNA 200-301 v2.0</a>: 25/25/20/20/10 %. Cada set: 16 de selección + 4 laboratorios con CLI. Equipos y salidas simulados. Contenido de CASMITPro · <a href="../" title="Ver portafolio">Carlos Santiago</a>.</p>
 </div>
@@ -983,7 +993,9 @@ render();
 }
 </script>
 
-<a class="dlapp" href="../app/CASMITPro.apk" download="CASMITPro-1.0.3.apk" title="Descargar app Android v1.0.3" aria-label="Descargar app Android v1.0.3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a>
+<div class="exitbg" id="exitbg" role="dialog" aria-modal="true" aria-labelledby="exitt"><div class="exitbox"><h3 id="exitt">¿Salir de CASMITPro?</h3><p id="exitp">Tus respuestas quedan guardadas en este teléfono.</p><div class="row"><button type="button" id="exitno">Cancelar</button><button type="button" class="go" id="exitgo">Salir</button></div></div></div>
+<div class="backtoast" id="backtoast">Presiona atrás otra vez para salir</div>
+<a class="dlapp" href="../app/CASMITPro.apk" download="CASMITPro-1.0.4.apk" title="Descargar app Android v1.0.4" aria-label="Descargar app Android v1.0.4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a>
 <nav class="soc" aria-label="Redes sociales">
   <a href="https://www.youtube.com/@CASMITPro" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube"><svg  viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
   <a href="https://www.facebook.com/CASMITPro" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><svg  viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/></svg></a>
@@ -1012,6 +1024,25 @@ document.addEventListener('click',function(e){if(!s.contains(e.target))s.classLi
 (function(){if(!document.documentElement.classList.contains('is-app')||!('Notification' in window))return;
 var asked=false;function ask(){if(asked||Notification.permission!=='default')return;asked=true;try{var r=Notification.requestPermission();if(r&&r.then)r.then(function(v){if(v==='default')asked=false})}catch(e){asked=false}}
 setTimeout(ask,800);['pointerdown','keydown'].forEach(function(t){addEventListener(t,ask,{passive:true})});})();
+</script>
+<script>
+(function(){if(!document.documentElement.classList.contains('is-app')||!history.pushState)return;
+var bg=document.getElementById('exitbg'),toast=document.getElementById('backtoast'),last=0,tt,leaving=false;
+function arm(){try{history.pushState({casmBack:1},'')}catch(e){}}
+function hideToast(){toast.classList.remove('on')}
+function close(){bg.classList.remove('on');arm()}
+arm();
+addEventListener('popstate',function(){if(leaving)return;
+  if(bg.classList.contains('on')){close();return}
+  var now=Date.now();
+  if(now-last<2200){hideToast();last=0;bg.classList.add('on');document.getElementById('exitno').focus();return}
+  last=now;arm();toast.classList.add('on');clearTimeout(tt);tt=setTimeout(hideToast,2200)});
+document.getElementById('exitno').onclick=close;
+bg.addEventListener('click',function(e){if(e.target===bg)close()});
+document.getElementById('exitgo').onclick=function(){leaving=true;bg.classList.remove('on');
+  try{window.close()}catch(e){}
+  setTimeout(function(){toast.textContent='Presiona atrás una vez más para cerrar';toast.classList.add('on');setTimeout(hideToast,2600)},350)};
+})();
 </script>
 <script data-goatcounter="https://csantiagomedina.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="https://gc.zgo.at/count.js" onload="window.goatcounter&&goatcounter.count({path:'/cv/simulador/',title:'simulador CCNA'})"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("../sw.js",{scope:"/cv/"}).catch(function(){})});</script>
