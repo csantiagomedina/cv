@@ -1204,8 +1204,8 @@ if(f||(/Android/i.test(ua)&&!app))document.documentElement.classList.add('is-and
     <div class="ctrl">
       <span>Vista</span>
       <select id="view" aria-label="Vista">
-        <option value="phys">Física (underlay del proveedor)</option>
         <option value="ovl">Lógica (túneles VXLAN overlay)</option>
+        <option value="phys">Física (underlay del proveedor)</option>
       </select>
     </div>
     <div class="ctrl">
@@ -1685,7 +1685,7 @@ var MSGO={
  none:'Vista lógica: R-SP-S2S01 y R-SS-S2S01 son VTEP y levantan un túnel VXLAN (VNI 10200) sobre el underlay BGP-EVPN del proveedor. Para los routers es un enlace directo: el paquete de PC-SP-01 cruza el túnel hasta SRV-SS-01 sin ver los equipos del proveedor.',
  forti:'Cae el underlay de la Ruta B y el túnel VXLAN VNI 10200 cae con él. El paquete regresa a SW-SP-EDGE01 y entra al túnel de respaldo VNI 10100 entre R-SP-S2S02 y R-SS-S2S02 hasta SRV-SS-01.',
  acc:'Cae el túnel de respaldo VNI 10100 (Ruta A). El tráfico sigue por el túnel activo VNI 10200 entre R-SP-S2S01 y R-SS-S2S01, pero ya no queda respaldo.'};
-var st={view:'phys',fail:'none',paused:reduce,sel:'pc'},gP=$('packets'),SPEED=210,env,tpos=0,hold=0;
+var st={view:'ovl',fail:'none',paused:reduce,sel:'pc'},gP=$('packets'),SPEED=210,env,tpos=0,hold=0;
 function makeEnv(){env=mk('g',{class:'env'},gP);mk('rect',{x:-11,y:-7.5,width:22,height:15,rx:2,class:'env-b'},env);mk('path',{d:'M-11,-7 L0,1.5 L11,-7',class:'env-f'},env)}
 function rebuild(){var a=pts(st.fail);route.setAttribute('d','M'+a.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' L'));rlen=route.getTotalLength();tpos=0;hold=0;
  while(gX.firstChild)gX.removeChild(gX.firstChild);
