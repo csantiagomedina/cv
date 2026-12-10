@@ -1218,7 +1218,7 @@ if(f||(/Android/i.test(ua)&&!app))document.documentElement.classList.add('is-and
   <div class="dbox">
   <button class="fsbtn" type="button" title="Pantalla completa" aria-label="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
   <div class="diagram">
-    <svg id="topo" class="tsvg" viewBox="0 0 1630 933" role="group" aria-label="Topología entre el Site Principal, el proveedor L2EVPN, el Site Secundario, los proveedores de Internet y el site remoto">
+    <svg id="topo" class="tsvg" viewBox="0 0 1630 950" role="group" aria-label="Topología entre el Site Principal, el proveedor L2EVPN, el Site Secundario, los proveedores de Internet y el site remoto">
       <g id="zones"></g><g id="links"></g><g id="flows"></g><g id="labels"></g><g id="packets"></g><g id="nodes"></g>
     </svg>
   </div>
@@ -1464,7 +1464,7 @@ var ZD=[
  {f:'--zdmz',t:'OUTSIDE',ta:'middle',m:['bgp1','bgp2'],s:[['AS64500 · iBGP',300,508],['203.0.113.0/24',300,522]]},
  {f:'--zisp',t:'ISP LOCAL',ta:'middle',m:['claro','lib'],x:['AS64510','AS64501']},
  {f:'--zisp',t:'TRÁNSITO',tb:1,m:['cogent'],x:['AS64520']},
- {f:'--zisp',t:'INTERNET',m:['g8'],ta:'middle'},
+ {f:'--zisp',t:'INTERNET',m:['g8'],ta:'middle',cloud:1},
  {f:'--zsp',m:['accc','acca','forc','fora'],x:['iBGP AS64501','iBGP AS64502'],sp:1},
  {f:'--zisp',t:'SITE REMOTO',m:['rds','rdssw','rdssrv'],x:['AS65010']},
  {f:'--za',t:'DATACENTER',m:['asrv','acore']},
@@ -1488,7 +1488,12 @@ var BX={},SITES=[];function drawZones(){
   var t=null;if(z.t){t=mk('text',{x:0,y:z.tb?y2-10:y1+19,class:'zt','text-anchor':z.ta||'start'},gZt);t.textContent=z.t;
    var need=t.getBBox().width+22;if(need>x2-x1){var dx=(need-(x2-x1))/2;x1-=dx;x2+=dx}
    t.setAttribute('x',z.ta==='end'?x2-10:z.ta==='middle'?(x1+x2)/2:x1+10)}
-  var r=mk('rect',{x:x1,y:y1,width:x2-x1,height:y2-y1,rx:10,class:'zone'},gZr);r.style.fill=fill;
+  if(z.cloud){var ccx=(x1+x2)/2,W=330,H=y2-y1+30,X=ccx-W/2,Y=y1-16;
+   var Q=[[.15,1],[.02,1,-.02,.62,.12,.55],[.06,.30,.24,.16,.36,.22],[.40,.0,.62,-.04,.68,.16],[.80,.08,.97,.22,.90,.45],[1.04,.52,1.02,1,.86,1]];
+   function q(a,i){return (i%2?Y+a*H:X+a*W).toFixed(1)}
+   var d='M'+q(Q[0][0],0)+','+q(Q[0][1],1);for(var i=1;i<Q.length;i++)d+=' C'+Q[i].map(q).join(',');d+=' Z';
+   var cr=mk('path',{d:d,class:'zone'},gZr);cr.style.fill=fill;if(t){t.setAttribute('x',ccx);t.setAttribute('y',Y+H*.27)}}
+  else{var r=mk('rect',{x:x1,y:y1,width:x2-x1,height:y2-y1,rx:10,class:'zone'},gZr);r.style.fill=fill}
   if(z.sp){var cx=(x1+x2)/2,a=mk('text',{x:cx,y:y1-12,class:'big','text-anchor':'middle'},gZt);a.textContent='L2EVPN (BGP-EVPN)';
    var b2=mk('text',{x:cx,y:y2+28,class:'big','text-anchor':'middle'},gZt);b2.textContent='SERVICE PROVIDER'}
   if(z.site)SITES.push({z:z,b:[x1,y1,x2,y2]});
