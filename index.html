@@ -264,7 +264,8 @@
   .tsvg .tun.failed{stroke:var(--bad)} .tsvg .tunc.failed{stroke:var(--bad);animation:none}
   .tsvg .tunl{fill:var(--accent);font:700 10.5px var(--mono);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
   .tsvg .vtep rect{fill:var(--accent)} .tsvg .vtep text{fill:var(--card);font:700 8.5px var(--mono);text-anchor:middle}
-  .tsvg .tunip{fill:var(--text)}
+  .tsvg .tunip{fill:var(--text);font-size:13px;stroke-width:5px}
+  .tsvg .dim0{opacity:0} .tsvg .tunnels.tdim .tunip{opacity:0}
   .tsvg .tunnels{display:none;transition:opacity .25s} .tsvg.ovl .tunnels{display:inline} .tsvg .tunnels.tdim{opacity:.12}
   .tsvg .zone,.tsvg text,.tsvg .tbg,.tsvg rect{transition:opacity .25s}
   @keyframes tunflow{to{stroke-dashoffset:-34}}
@@ -1599,7 +1600,7 @@ Object.keys(TUN).forEach(function(k){var c=tc(k),d='M'+c[0]+' L'+c[1],y=c[0][1];
  TUN[k].tube=mk('path',{d:d,class:'tun'},gTun);TUN[k].core=mk('path',{d:d,class:'tunc'},gTun);
  [642,1098].forEach(function(x){var lb=mk('text',{x:x,y:y+21,class:'tunl','text-anchor':'middle'},gTun);lb.textContent='VXLAN · '+TUN[k].vni});
  /* direccionamiento IP visible en el medio del túnel */
- var ip=mk('text',{x:(c[0][0]+c[1][0])/2,y:y+21,class:'tunl tunip','text-anchor':'middle'},gTun);ip.textContent=TUN[k].ip;
+ var ip=mk('text',{x:(c[0][0]+c[1][0])/2,y:y-11,class:'tunl tunip','text-anchor':'middle'},gTun);ip.textContent=TUN[k].ip;
  [[c[0][0],c[0][1]-36],[c[1][0],c[1][1]-36]].forEach(function(e){var g=mk('g',{class:'vtep'},gTun),x=e[0],yy=e[1];mk('rect',{x:x-16,y:yy-7,width:32,height:13,rx:6.5},g);var tx=mk('text',{x:x,y:yy+2.8},g);tx.textContent='VTEP'})});
 
 /* ---------- etiquetas ---------- */
@@ -1705,7 +1706,8 @@ function paint(){Object.keys(lkEl).forEach(function(id){var o=lkEl[id],l=o.l;
  /* overlay: el proveedor queda tenue y el túnel visible; al pasar el mouse por el Service Provider se invierte */
  var U=[];UN.forEach(function(id){U.push(lkEl[id].el)});['accc','acca','forc','fora'].forEach(function(id){U.push(ndEl[id].el)});
  lbEl.forEach(function(o){var t=o.el.textContent;if(/^iBGP AS645|^10\.255\.0\./.test(t)){U.push(o.el);if(o.bg)U.push(o.bg)}});U=U.concat(SPU);
- var H=!!(O&&st.hov);U.forEach(function(e){e.classList.toggle('dim',O&&!H)});gTun.classList.toggle('tdim',H)
+ var H=!!(O&&st.hov);U.forEach(function(e){e.classList.toggle('dim',O&&!H)});
+ lbEl.forEach(function(o){if(/^iBGP AS645/.test(o.el.textContent)){o.el.classList.toggle('dim0',O&&!H);if(o.bg)o.bg.classList.toggle('dim0',O&&!H)}});gTun.classList.toggle('tdim',H)
  TUN.A.tube.classList.toggle('failed',st.fail==='acc');TUN.A.core.classList.toggle('failed',st.fail==='acc');
  TUN.B.tube.classList.toggle('failed',st.fail==='forti');TUN.B.core.classList.toggle('failed',st.fail==='forti');
  $('status').textContent=(ovl()?MSGO:MSG)[st.fail]}
