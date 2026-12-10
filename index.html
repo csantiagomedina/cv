@@ -254,6 +254,11 @@
   .fsnav:hover,.fsnav:focus-visible{border-color:var(--accent);color:var(--accent)}
   .fsnav.prev{left:10px} .fsnav.next{right:10px}
   .projfs.is-fs .fsnav:not([hidden]){display:grid}
+  .tsvg{--cl1:#eef6ff;--cl2:#cfe2fb;--cls:#1565c0}
+  :root[data-theme="dark"] .tsvg{--cl1:#1f3554;--cl2:#13243b;--cls:#64a6ff}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tsvg{--cl1:#1f3554;--cl2:#13243b;--cls:#64a6ff} }
+  .tsvg .cloud{fill:url(#cloudg);stroke:var(--cls);stroke-width:2.2;filter:drop-shadow(0 4px 10px rgba(21,101,192,.28))}
+  .tsvg .cloudt{fill:var(--cls);stroke:none;letter-spacing:.12em}
   .tsvg .link.susp{stroke:#f59e0b;stroke-dasharray:7 6}
   .tsvg .link.ka{stroke-width:1.6;stroke-dasharray:3 4}
   .tsvg .port{fill:var(--accent);opacity:.55}
@@ -1492,7 +1497,8 @@ var BX={},SITES=[];function drawZones(){
    var Q=[[.15,1],[.02,1,-.02,.62,.12,.55],[.06,.30,.24,.16,.36,.22],[.40,.0,.62,-.04,.68,.16],[.80,.08,.97,.22,.90,.45],[1.04,.52,1.02,1,.86,1]];
    function q(a,i){return (i%2?Y+a*H:X+a*W).toFixed(1)}
    var d='M'+q(Q[0][0],0)+','+q(Q[0][1],1);for(var i=1;i<Q.length;i++)d+=' C'+Q[i].map(q).join(',');d+=' Z';
-   var cr=mk('path',{d:d,class:'zone'},gZr);cr.style.fill=fill;if(t){t.setAttribute('x',ccx);t.setAttribute('y',Y+H*.27)}}
+   var df=mk('defs',{},gZr),lg=mk('linearGradient',{id:'cloudg',x1:'0',y1:'0',x2:'0',y2:'1'},df);mk('stop',{offset:'0',style:'stop-color:var(--cl1)'},lg);mk('stop',{offset:'1',style:'stop-color:var(--cl2)'},lg);
+   var cr=mk('path',{d:d,class:'cloud'},gZr);z.m.forEach(function(id){P[id]._bg.style.fill='none'});if(t){t.setAttribute('x',ccx);t.setAttribute('y',Y+H*.27);t.classList.add('cloudt')}}
   else{var r=mk('rect',{x:x1,y:y1,width:x2-x1,height:y2-y1,rx:10,class:'zone'},gZr);r.style.fill=fill}
   if(z.sp){var cx=(x1+x2)/2,a=mk('text',{x:cx,y:y1-12,class:'big','text-anchor':'middle'},gZt);a.textContent='L2EVPN (BGP-EVPN)';
    var b2=mk('text',{x:cx,y:y2+28,class:'big','text-anchor':'middle'},gZt);b2.textContent='SERVICE PROVIDER'}
