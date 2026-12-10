@@ -1408,7 +1408,7 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 /* ---------- zonas (se ajustan solas al equipo y su nombre) ---------- */
 var gZ=$('zones'),gZr=mk('g',{},gZ),gZt=document.createElementNS(NS,'g');$('topo').insertBefore(gZt,$('labels'));
 var ZD=[
- {f:'--zp',t:'INSIDE-S2S',m:['fw','edge','s2s02','s2s01'],ta:'end',site:['SITE PRINCIPAL','L'],key:'insp'},
+ {f:'--zp',t:'INSIDE-S2S',m:['fw','edge','s2s02','s2s01'],ta:'end',site:['SITE PRINCIPAL','L','mgmt'],key:'insp'},
  {f:'--zfw',m:['fw'],p:7},
  {f:'--zp',t:'USUARIOS',m:['pc','acc']},
  {f:'--zp',t:'DATACENTER',m:['core','srv']},
@@ -1420,7 +1420,7 @@ var ZD=[
  {f:'--zsp',m:['accc','acca','forc','fora'],x:['iBGP AS64501','iBGP AS64502'],sp:1},
  {f:'--zisp',t:'SITE REMOTO',m:['rds','rdssw','rdssrv'],x:['AS65010']},
  {f:'--za',t:'DATACENTER',m:['asrv','acore']},
- {f:'--za',t:'INSIDE-S2S',m:['afw','as2s02','as2s01','aedge'],site:['SITE SECUNDARIO','R'],key:'inss'},
+ {f:'--za',t:'INSIDE-S2S',m:['afw','as2s02','as2s01','aedge'],site:['SITE SECUNDARIO','R','amgmt'],key:'inss'},
  {f:'--za',t:'GESTIÓN',m:['amgmt'],at:'inss'},
  {f:'--zfw',m:['afw'],p:7},
  {f:'--za',t:'OUTSIDE',ta:'middle',m:['abgp1','abgp2'],s:[['AS64500 · iBGP',1418,512],['198.51.100.0/24',1418,526]]},
@@ -1428,7 +1428,7 @@ var ZD=[
  {f:'--zisp',t:'INTERNET',m:['g4']}
 ];
 function bgBehind(el,fill,pad){var b=el.getBBox();pad=pad||3;var r=mk('rect',{x:b.x-pad,y:b.y-1,width:b.width+pad*2,height:b.height+2,rx:3,class:'tbg'});el.parentNode.insertBefore(r,el);r.style.fill=fill;return r}
-var BX={};function drawZones(){
+var BX={},SITES=[];function drawZones(){
  N.forEach(function(n){n._bg=bgBehind(n._nm,'var(--card)')});
  lbEl.forEach(function(o){o.bg=bgBehind(o.el,'var(--card)')});
  ZD.forEach(function(z){(z.s||[]).forEach(function(a){var t=mk('text',{x:a[1],y:a[2],class:'zs','text-anchor':'middle'},gZt);t.textContent=a[0];(z.els=z.els||[]).push(t)})});
@@ -1444,8 +1444,13 @@ var BX={};function drawZones(){
   var r=mk('rect',{x:x1,y:y1,width:x2-x1,height:y2-y1,rx:10,class:'zone'},gZr);r.style.fill=fill;
   if(z.sp){var cx=(x1+x2)/2,a=mk('text',{x:cx,y:y1-12,class:'big','text-anchor':'middle'},gZt);a.textContent='L2EVPN (BGP-EVPN)';
    var b2=mk('text',{x:cx,y:y2+28,class:'big','text-anchor':'middle'},gZt);b2.textContent='SERVICE PROVIDER'}
-  if(z.site){var sx=z.site[1]==='L'?x1-9:x2+26,sy=(y1+y2)/2,st2=mk('text',{x:sx,y:sy,class:'big','text-anchor':'middle',transform:'rotate(-90 '+sx+' '+sy+')'},gZt);st2.textContent=z.site[0];var sb=bgBehind(st2,'var(--card)',4);sb.setAttribute('transform',st2.getAttribute('transform'))}
+  if(z.site)SITES.push({z:z,b:[x1,y1,x2,y2]});
  });
+ /* SITE PRINCIPAL / SECUNDARIO: pegados a INSIDE-S2S y debajo del enlace de gestión */
+ var fs=22;SITES.forEach(function(o){var t=mk('text',{x:0,y:0,class:'big'},gZt);t.textContent=o.z.site[0];o.top=P[o.z.site[2]].y+14;o.bot=o.b[3]-6;
+  fs=Math.min(fs,Math.floor(22*(o.bot-o.top)/t.getBBox().width));gZt.removeChild(t)});
+ SITES.forEach(function(o){var b=o.b,sx=o.z.site[1]==='L'?b[0]-8:b[2]+8+fs*.74,sy=(o.top+o.bot)/2,tr='rotate(-90 '+sx+' '+sy+')';
+  var t=mk('text',{x:sx,y:sy,class:'big','text-anchor':'middle',transform:tr,style:'font-size:'+fs+'px'},gZt);t.textContent=o.z.site[0]});
 }
 
 /* ---------- equipos ---------- */
