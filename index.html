@@ -264,6 +264,7 @@
   .tsvg .tun.failed{stroke:var(--bad)} .tsvg .tunc.failed{stroke:var(--bad);animation:none}
   .tsvg .tunl{fill:var(--accent);font:700 10.5px var(--mono);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
   .tsvg .vtep rect{fill:var(--accent)} .tsvg .vtep text{fill:var(--card);font:700 8.5px var(--mono);text-anchor:middle}
+  .tsvg .tunip{fill:var(--text)}
   .tsvg .tunnels{display:none;transition:opacity .25s} .tsvg.ovl .tunnels{display:inline} .tsvg .tunnels.tdim{opacity:.12}
   .tsvg .zone,.tsvg text,.tsvg .tbg,.tsvg rect{transition:opacity .25s}
   @keyframes tunflow{to{stroke-dashoffset:-34}}
@@ -1589,7 +1590,7 @@ function pd(l){return 'M'+lpts(l).map(function(q){return q[0]+','+q[1]}).join(' 
 var gL=$('links'),lkEl={};
 LK.forEach(function(l){lkEl[l.id]={el:mk('path',{d:pd(l),class:'link'+(l.tr?' trunk':'')},gL),l:l}});
 /* ---------- túneles VXLAN (overlay) entre los routers S2S de ambos sites ---------- */
-var TUN={A:{a:'s2s02',b:'as2s02',vni:'VNI 10100 · respaldo'},B:{a:'s2s01',b:'as2s01',vni:'VNI 10200 · activo'}},gTun=mk('g',{class:'tunnels'},gL);
+var TUN={A:{a:'s2s02',b:'as2s02',vni:'VNI 10100 · respaldo',ip:'10.255.0.0/30 · L3 STATIC'},B:{a:'s2s01',b:'as2s01',vni:'VNI 10200 · activo',ip:'10.255.0.4/30 · L3 STATIC'}},gTun=mk('g',{class:'tunnels'},gL);
 /* el túnel va recto, por encima del mismo camino del underlay: los routers S2S se ven a un salto */
 function tc(k){var t=TUN[k],a=P[t.a],b=P[t.b];return [[a.x,a.y],[b.x,b.y]]}
 function bez(c,t){return [c[0][0]+(c[1][0]-c[0][0])*t,c[0][1]+(c[1][1]-c[0][1])*t]}
@@ -1597,6 +1598,8 @@ function tpts(k,t0,t1){var c=tc(k);return [bez(c,t0),bez(c,t1)]}
 Object.keys(TUN).forEach(function(k){var c=tc(k),d='M'+c[0]+' L'+c[1],y=c[0][1];
  TUN[k].tube=mk('path',{d:d,class:'tun'},gTun);TUN[k].core=mk('path',{d:d,class:'tunc'},gTun);
  [642,1098].forEach(function(x){var lb=mk('text',{x:x,y:y+21,class:'tunl','text-anchor':'middle'},gTun);lb.textContent='VXLAN · '+TUN[k].vni});
+ /* direccionamiento IP visible en el medio del túnel */
+ var ip=mk('text',{x:(c[0][0]+c[1][0])/2,y:y+21,class:'tunl tunip','text-anchor':'middle'},gTun);ip.textContent=TUN[k].ip;
  [[c[0][0],c[0][1]-36],[c[1][0],c[1][1]-36]].forEach(function(e){var g=mk('g',{class:'vtep'},gTun),x=e[0],yy=e[1];mk('rect',{x:x-16,y:yy-7,width:32,height:13,rx:6.5},g);var tx=mk('text',{x:x,y:yy+2.8},g);tx.textContent='VTEP'})});
 
 /* ---------- etiquetas ---------- */
