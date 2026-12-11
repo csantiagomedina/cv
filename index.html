@@ -1523,7 +1523,7 @@ var BX={},SITES=[],SPU=[],SPB=null;function drawZones(){
    var gFl=$('flows'),cr=mk('path',{d:d,class:'cloud'});gFl.insertBefore(cr,gFl.firstChild);z.m.forEach(function(id){P[id]._bg.style.fill='none'});if(t){t.setAttribute('x',ccx);t.setAttribute('y',gn.y-34);t.classList.add('cloudt')}}
   else{var r=mk('rect',{x:x1,y:y1,width:x2-x1,height:y2-y1,rx:10,class:'zone'},gZr);r.style.fill=fill}
   if(z.sp){var cx=(x1+x2)/2,a=mk('text',{x:cx,y:y1-12,class:'big','text-anchor':'middle'},gZt);a.textContent='L2EVPN (BGP-EVPN)';
-   var b2=mk('text',{x:cx,y:y2+28,class:'big','text-anchor':'middle'},gZt);b2.textContent='SERVICE PROVIDER';SPU=[r,a,b2];SPB=[x1,y1-34,x2,y2+34]}
+   var b2=mk('text',{x:cx,y:y2+28,class:'big','text-anchor':'middle'},gZt);b2.textContent='SERVICE PROVIDER';SPU=[r];SPB=[x1,y1-34,x2,y2+34]}
   if(z.site)SITES.push({z:z,b:[x1,y1,x2,y2]});
  });
  /* SITE PRINCIPAL / SECUNDARIO: pegados a INSIDE-S2S y debajo del enlace de gestión */
