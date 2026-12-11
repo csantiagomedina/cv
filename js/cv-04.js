@@ -124,7 +124,8 @@ function bez(c,t){return [c[0][0]+(c[1][0]-c[0][0])*t,c[0][1]+(c[1][1]-c[0][1])*
 function tpts(k,t0,t1){var c=tc(k);return [bez(c,t0),bez(c,t1)]}
 Object.keys(TUN).forEach(function(k){var c=tc(k),d='M'+c[0]+' L'+c[1],y=c[0][1];
  TUN[k].tube=mk('path',{d:d,class:'tun'},gTun);TUN[k].core=mk('path',{d:d,class:'tunc'},gTun);
- [642,1098].forEach(function(x){var lb=mk('text',{x:x,y:y+21,class:'tunl','text-anchor':'middle'},gTun);lb.textContent='VXLAN · '+TUN[k].vni});
+ /* una sola etiqueta VXLAN por túnel, debajo y en el medio, paralela al direccionamiento IP */
+ var lb=mk('text',{x:(c[0][0]+c[1][0])/2,y:y+21,class:'tunl','text-anchor':'middle'},gTun);lb.textContent='VXLAN · '+TUN[k].vni;
  /* direccionamiento IP visible en el medio del túnel */
  var ip=mk('text',{x:(c[0][0]+c[1][0])/2,y:y-11,class:'tunl tunip','text-anchor':'middle'},gTun);ip.textContent=TUN[k].ip;
  [[c[0][0],c[0][1]-36],[c[1][0],c[1][1]-36]].forEach(function(e){var g=mk('g',{class:'vtep'},gTun),x=e[0],yy=e[1];mk('rect',{x:x-16,y:yy-7,width:32,height:13,rx:6.5},g);var tx=mk('text',{x:x,y:yy+2.8},g);tx.textContent='VTEP'})});
