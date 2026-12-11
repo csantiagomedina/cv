@@ -1,0 +1,1 @@
+try{var v=sessionStorage.getItem("cs-appver");if(v&&/^[0-9.]{1,12}$/.test(v))document.getElementById("appv").textContent=v}catch(e){}
