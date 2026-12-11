@@ -191,19 +191,21 @@ var SC={
  forti:{pre:HEAD.concat(['s2s01']),x:['s2s01','forc'],xm:[['s2s01',1],['as2s01',-1]],post:['s2s01','edge'].concat(STB,TAIL),bad:['s2s01-forc'],lbl:'PC-SP-01 → SRV-SS-01'},
  acc:{path:HEAD.concat(ACT,TAIL),xm:[['s2s02',1],['as2s02',-1]],badF:'acc',badN:['accc','acca'],lbl:'PC-SP-01 → SRV-SS-01'},
  net1:{path:NETP,lbl:'PC-SP-01 → 8.8.8.8'},
- isp1:{pre:['pc','acc','fw','edge','bgp1'],x:['bgp1','claro'],post:['bgp1','bgp2','lib','cogent','g8'],bad:['bgp1-claro'],lbl:'PC-SP-01 → 8.8.8.8'},
- isp2:{path:NETP,bad:['bgp2-lib'],lbl:'PC-SP-01 → 8.8.8.8'},
+ isp1:{pre:['pc','acc','fw','edge','bgp1'],x:['bgp1','claro'],xe:['bgp1','claro'],post:['bgp1','bgp2','lib','cogent','g8'],bad:['bgp1-claro'],lbl:'PC-SP-01 → 8.8.8.8'},
+ isp2:{path:NETP,xe:['bgp2','lib'],bad:['bgp2-lib'],lbl:'PC-SP-01 → 8.8.8.8'},
  net2:{path:NETS,lbl:'SRV-SS-01 → 8.8.4.4'},
- isp3a:{pre:['asrv','acore','afw','aedge','abgp1'],x:['abgp1','nap'],post:['abgp1','abgp2','nap','g8'],bad:['abgp1-nap'],lbl:'SRV-SS-01 → 8.8.4.4'},
- isp3b:{path:NETS,bad:['abgp2-nap'],lbl:'SRV-SS-01 → 8.8.4.4'}
+ isp3a:{pre:['asrv','acore','afw','aedge','abgp1'],x:['abgp1','nap'],xe:['abgp1','nap'],post:['abgp1','abgp2','nap','g8'],bad:['abgp1-nap'],lbl:'SRV-SS-01 → 8.8.4.4'},
+ isp3b:{path:NETS,xe:['abgp2','nap'],bad:['abgp2-nap'],lbl:'SRV-SS-01 → 8.8.4.4'}
 };
 /* X de falla pegada al lado WAN de cada router S2S (d=1 mira al este, d=-1 al oeste) */
 function wx(id,d){return [P[id].x+d*38,P[id].y]}
+/* X de falla eBGP pegada al router del cliente, sobre el enlace hacia el ISP, 56 px por debajo, pasando su nombre */
+function ex(a,b){var A=P[a],B=P[b],dx=B.x-A.x,dy=B.y-A.y,k=56/Math.abs(dy);return [A.x+dx*k,A.y+dy*k]}
 function ovl(){return st.view==='ovl'&&['none','forti','acc'].indexOf(st.fail)>-1}
 function pts(f){if(ovl()){var h=walk(HEAD.concat(['s2s01']));
   if(f==='forti'){var half=[pt('s2s01'),wx('s2s01',1)];return h.concat(half,half.slice().reverse(),walk(['s2s01','edge','s2s02']).slice(1),tpts('A',0,1),walk(['as2s02'].concat(TAIL)).slice(1))}
   return h.concat(tpts('B',0,1),walk(['as2s01'].concat(TAIL)).slice(1))}
- var c=SC[f];if(c.path)return walk(c.path);var a=walk(c.pre);a.push(c.xm?wx(c.xm[0][0],c.xm[0][1]):mid(c.x[0],c.x[1],.55));return a.concat(walk(c.post))}
+ var c=SC[f];if(c.path)return walk(c.path);var a=walk(c.pre);a.push(c.xm?wx(c.xm[0][0],c.xm[0][1]):c.xe?ex(c.xe[0],c.xe[1]):mid(c.x[0],c.x[1],.55));return a.concat(walk(c.post))}
 var gF=$('flows'),route=mk('path',{fill:'none',stroke:'none'},gF),rlen=0;
 var gX=mk('g',{class:'xmark'},gF);
 var MSG={
@@ -226,7 +228,7 @@ function makeEnv(){env=mk('g',{class:'env'},gP);mk('rect',{x:-11,y:-7.5,width:22
 function rebuild(){var a=pts(st.fail);route.setAttribute('d','M'+a.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' L'));rlen=route.getTotalLength();tpos=0;hold=0;
  while(gX.firstChild)gX.removeChild(gX.firstChild);
  var c=SC[st.fail],XM=function(m){mk('path',{d:'M'+(m[0]-7)+','+(m[1]-7)+' l14,14 M'+(m[0]+7)+','+(m[1]-7)+' l-14,14',class:'xm'},gX)};
- if(c.xm)c.xm.forEach(function(r){XM(wx(r[0],r[1]))});else if(c.x)XM(mid(c.x[0],c.x[1],.55));
+ if(c.xm)c.xm.forEach(function(r){XM(wx(r[0],r[1]))});else if(c.xe)XM(ex(c.xe[0],c.xe[1]));else if(c.x)XM(mid(c.x[0],c.x[1],.55));
  var el=$('envlbl');if(el)el.textContent='Paquete '+c.lbl;
  if(!env)makeEnv();place()}
 function place(){var q=route.getPointAtLength(Math.min(tpos,rlen));env.setAttribute('transform','translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+')')}
