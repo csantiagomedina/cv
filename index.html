@@ -1713,8 +1713,8 @@ function paint(){Object.keys(lkEl).forEach(function(id){var o=lkEl[id],l=o.l;
  lbEl.forEach(function(o){var t=o.el.textContent;if(/^iBGP AS645|^10\.255\.0\./.test(t)){U.push(o.el);if(o.bg)U.push(o.bg)}});U=U.concat(SPU);
  var H=!!(O&&st.hov);U.forEach(function(e){e.classList.toggle('dim',O&&!H)});
  lbEl.forEach(function(o){if(/^iBGP AS645/.test(o.el.textContent)){o.el.classList.toggle('dim0',O&&!H);if(o.bg)o.bg.classList.toggle('dim0',O&&!H)}
-  /* con el mouse en el Service Provider: el proveedor entrega capa 2, así que en vez de la IP se ve la VLAN que asigna */
-  if(/^10\.255\.0\./.test(o.el.textContent)){o.el.classList.toggle('dim0',H);if(o.bg)o.bg.classList.toggle('dim0',H)}});
+  /* en la vista de túnel la IP va en el medio del túnel; con el mouse en el Service Provider se ve la VLAN L2 que entrega el proveedor */
+  if(/^10\.255\.0\./.test(o.el.textContent)){o.el.classList.toggle('dim0',O);if(o.bg)o.bg.classList.toggle('dim0',O)}});
  gVl.classList.toggle('on',H);gTun.classList.toggle('tdim',H)
  TUN.A.tube.classList.toggle('failed',st.fail==='acc');TUN.A.core.classList.toggle('failed',st.fail==='acc');
  TUN.B.tube.classList.toggle('failed',st.fail==='forti');TUN.B.core.classList.toggle('failed',st.fail==='forti');
