@@ -117,7 +117,7 @@ function pd(l){return 'M'+lpts(l).map(function(q){return q[0]+','+q[1]}).join(' 
 var gL=$('links'),lkEl={};
 LK.forEach(function(l){lkEl[l.id]={el:mk('path',{d:pd(l),class:'link'+(l.tr?' trunk':'')},gL),l:l}});
 /* ---------- túneles VXLAN (overlay) entre los routers S2S de ambos sites ---------- */
-var TUN={A:{a:'s2s02',b:'as2s02',va:'accc',vb:'acca',vni:'VNI 10100 · Proveedor 2',ip:'10.255.0.0/30 · L3 STATIC'},B:{a:'s2s01',b:'as2s01',va:'forc',vb:'fora',vni:'VNI 10200 · Proveedor 1',ip:'10.255.0.4/30 · L3 STATIC'}},gTun=mk('g',{class:'tunnels'},gL);
+var TUN={A:{a:'s2s02',b:'as2s02',va:'accc',vb:'acca',vni:'VNI 10100 · ISP02',ip:'10.255.0.0/30 · L3 STATIC'},B:{a:'s2s01',b:'as2s01',va:'forc',vb:'fora',vni:'VNI 10200 · ISP01',ip:'10.255.0.4/30 · L3 STATIC'}},gTun=mk('g',{class:'tunnels'},gL);
 /* VTEP oculto: aparece solo al pasar el mouse por los equipos del proveedor */
 var gVt=mk('g',{class:'vteps'},$('labels'));
 /* el túnel va recto, por encima del mismo camino del underlay: los routers S2S se ven a un salto */
