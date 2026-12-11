@@ -15,16 +15,16 @@ var ZD=[
  {f:'--zp',t:'GESTIÓN',m:['mgmt'],at:'insp'},
  {f:'--zdmz',t:'OUTSIDE',ta:'middle',m:['bgp1','bgp2'],s:[['AS64500 · iBGP',300,508],['203.0.113.0/24',300,522]]},
  {f:'--zisp',t:'ISP LOCAL',ta:'middle',m:['claro','lib'],x:['AS64510','AS64501']},
- {f:'--zisp',t:'TRÁNSITO',tb:1,m:['cogent'],x:['AS64520']},
+ {f:'--zisp',t:'TRÁNSITO',tb:1,m:['cogent'],x:['AS64503']},
  {f:'--zisp',t:'INTERNET',m:['g8'],ta:'middle',cloud:1},
  {f:'--zsp',m:['accc','acca','forc','fora'],x:['iBGP AS64501','iBGP AS64502'],sp:1},
- {f:'--zisp',t:'SITE REMOTO',m:['rds','rdssw','rdssrv'],x:['AS65010']},
+ {f:'--zisp',t:'SITE REMOTO',m:['rds','rdssw','rdssrv'],x:['AS64505']},
  {f:'--za',t:'DATACENTER',m:['asrv','acore']},
  {f:'--za',t:'INSIDE-S2S',m:['afw','as2s02','as2s01','aedge'],site:['SITE SECUNDARIO','R','amgmt'],key:'inss'},
  {f:'--za',t:'GESTIÓN',m:['amgmt'],at:'inss'},
  {f:'--zfw',m:['afw'],p:7},
  {f:'--za',t:'OUTSIDE',ta:'middle',m:['abgp1','abgp2'],s:[['AS64500 · iBGP',1418,512],['198.51.100.0/24',1418,526]]},
- {f:'--zisp',t:'ISP 3',ta:'end',m:['nap'],x:['AS64530']}
+ {f:'--zisp',t:'ISP 3',ta:'end',m:['nap'],x:['AS64504']}
 ];
 function bgBehind(el,fill,pad){var b=el.getBBox();pad=pad||3;var r=mk('rect',{x:b.x-pad,y:b.y-1,width:b.width+pad*2,height:b.height+2,rx:3,class:'tbg'});el.parentNode.insertBefore(r,el);r.style.fill=fill;return r}
 var BX={},SITES=[],SPU=[],SPB=null;function drawZones(){
@@ -74,13 +74,13 @@ var N=[
  {id:'bgp2',k:'r',x:390,y:533,n:'R-SP-BGP02',g:'base',t:'R-SP-BGP02 · DMZ-OUTSIDE',r:'Salida a Internet del Site Principal hacia ISP 2.',rows:[['Rol','Respaldo'],['AS propio','AS64500 · iBGP con R-SP-BGP01'],['Red pública','203.0.113.0/24'],['eBGP','ISP 2 AS64511 · 192.0.2.4/30']]},
  {id:'claro',k:'r',x:210,y:690,n:'R-ISP-1',g:'internet',t:'R-ISP-1 · AS64510',r:'ISP local del Site Principal.',rows:[['Hacia el Principal','192.0.2.0/30'],['Hacia Tránsito','192.0.2.8/30 · eBGP']]},
  {id:'lib',k:'r',x:390,y:690,n:'R-ISP-2',g:'internet',t:'R-ISP-2 · AS64511',r:'ISP local del Site Principal.',rows:[['Hacia el Principal','192.0.2.4/30'],['Hacia Tránsito','192.0.2.12/30 · eBGP']]},
- {id:'cogent',k:'r',x:300,y:843,n:'R-TRANSITO',g:'internet',t:'R-TRANSITO · AS64520',r:'Tránsito al que llegan ISP 1 e ISP 2.',rows:[['Hacia 8.8.8.8','L3 DHCP']]},
+ {id:'cogent',k:'r',x:300,y:843,n:'R-TRANSITO',g:'internet',t:'R-TRANSITO · AS64503',r:'Tránsito al que llegan ISP 1 e ISP 2.',rows:[['Hacia 8.8.8.8','L3 DHCP']]},
  {id:'g8',k:'g',x:815,y:843,n:'8.8.8.8 · 8.8.4.4',tag:'Google DNS',g:'internet',t:'Google DNS · 8.8.8.8 / 8.8.4.4',r:'Destino de prueba en Internet para los dos sites.',rows:[['Site Principal','R-TRANSITO Gi0/0 · L3 DHCP → 8.8.8.8'],['Site Secundario','R-ISP-3 Gi0/0 · L3 DHCP → 8.8.4.4']]},
  {id:'accc',k:'r',x:770,y:290,n:'PROV-A-SP',g:'inter',t:'PROV-A-SP',r:'Proveedor de la Ruta A, lado del Site Principal.',rows:[['Entrega','VLAN 100 (L2) hacia R-SP-S2S02'],['iBGP','AS64501'],['Segmento','10.255.0.0/30']]},
  {id:'acca',k:'r',x:970,y:290,n:'PROV-A-SS',g:'inter',t:'PROV-A-SS',r:'Proveedor de la Ruta A, lado del Site Secundario.',rows:[['Entrega','VLAN 100 (L2) hacia R-SS-S2S02'],['iBGP','AS64501'],['Segmento','10.255.0.0/30']]},
  {id:'forc',k:'r',x:770,y:388,n:'PROV-B-SP',g:'inter',t:'PROV-B-SP',r:'Proveedor de la Ruta B, lado del Site Principal.',rows:[['Entrega','VLAN 200 (L2) hacia R-SP-S2S01'],['iBGP','AS64502'],['Segmento','10.255.0.4/30']]},
  {id:'fora',k:'r',x:970,y:388,n:'PROV-B-SS',g:'inter',t:'PROV-B-SS',r:'Proveedor de la Ruta B, lado del Site Secundario.',rows:[['Entrega','VLAN 200 (L2) hacia R-SS-S2S01'],['iBGP','AS64502'],['Segmento','10.255.0.4/30']]},
- {id:'rds',k:'r',x:810,y:610,n:'R-REM-S2S01',g:'rds',t:'R-REM-S2S01 · AS65010',r:'Router del site remoto, conectado al Site Principal por eBGP.',rows:[['eBGP','10.255.1.0/30 · R-SP-S2S01 Gi0/3'],['LAN','SW-REM-CORE01 → SRV-REM-01']]},
+ {id:'rds',k:'r',x:810,y:610,n:'R-REM-S2S01',g:'rds',t:'R-REM-S2S01 · AS64505',r:'Router del site remoto, conectado al Site Principal por eBGP.',rows:[['eBGP','10.255.1.0/30 · R-SP-S2S01 Gi0/3'],['LAN','SW-REM-CORE01 → SRV-REM-01']]},
  {id:'rdssw',k:'s',x:942,y:702,n:'SW-REM-CORE01',g:'rds',t:'SW-REM-CORE01',r:'Switch de core del site remoto.',rows:[['Conecta a','R-REM-S2S01 Gi0/0, SRV-REM-01']]},
  {id:'rdssrv',k:'v',x:810,y:702,n:'SRV-REM-01',g:'rds',t:'SRV-REM-01 · Servidor de archivos',r:'Servidor del site remoto.',rows:[['Conecta a','SW-REM-CORE01 Gi3/3']]},
  {id:'asrv',k:'v',x:1200,y:100,n:'SRV-SS-01',g:'base',t:'SRV-SS-01 · Servidor',r:'Servidor del datacenter secundario.',rows:[['Conecta a','SW-SS-CORE01 Gi0/3']]},
@@ -90,9 +90,9 @@ var N=[
  {id:'as2s02',k:'r',x:1226,y:290,n:'R-SS-S2S02',g:'inter',t:'R-SS-S2S02 · Ruta A',r:'Router de interconexión del Site Secundario hacia Proveedor A.',rows:[['Overlay','VTEP · túnel VXLAN VNI 10100 → R-SP-S2S02'],['Segmento','10.255.0.0/30 · L3 estático'],['Destino','R-SP-S2S02']]},
  {id:'as2s01',k:'r',x:1226,y:388,n:'R-SS-S2S01',g:'inter',t:'R-SS-S2S01 · Ruta B',r:'Router de interconexión del Site Secundario hacia Proveedor B.',rows:[['Overlay','VTEP · túnel VXLAN VNI 10200 → R-SP-S2S01'],['Segmento','10.255.0.4/30 · L3 estático'],['Destino','R-SP-S2S01']]},
  {id:'aedge',k:'s',x:1418,y:388,n:'SW-SS-EDGE01',g:'base',t:'SW-SS-EDGE01 · Switch de borde',r:'Une el firewall, los routers S2S y la DMZ-OUTSIDE del Site Secundario.',rows:[['Conecta a','FW-SS01, R-SS-S2S01/02, R-SS-BGP01/02']]},
- {id:'abgp1',k:'r',x:1328,y:538,n:'R-SS-BGP01',g:'base',t:'R-SS-BGP01 · DMZ-OUTSIDE',r:'Salida a Internet del Site Secundario.',rows:[['Rol','Primario · salida activa'],['AS propio','AS64500 · iBGP con R-SS-BGP02'],['Red pública','198.51.100.0/24'],['eBGP','ISP 3 AS64530 · 192.0.2.16/30']]},
- {id:'abgp2',k:'r',x:1508,y:538,n:'R-SS-BGP02',g:'base',t:'R-SS-BGP02 · DMZ-OUTSIDE',r:'Salida a Internet del Site Secundario.',rows:[['Rol','Respaldo'],['AS propio','AS64500 · iBGP con R-SS-BGP01'],['Red pública','198.51.100.0/24'],['eBGP','ISP 3 AS64530 · 192.0.2.20/30']]},
- {id:'nap',k:'r',x:1418,y:690,n:'R-ISP-3',g:'internet',t:'R-ISP-3 · AS64530',r:'ISP 3: salida a Internet del Site Secundario.',rows:[['Enlaces eBGP','192.0.2.16/30 y 192.0.2.20/30'],['Hacia 8.8.4.4','L3 DHCP']]}
+ {id:'abgp1',k:'r',x:1328,y:538,n:'R-SS-BGP01',g:'base',t:'R-SS-BGP01 · DMZ-OUTSIDE',r:'Salida a Internet del Site Secundario.',rows:[['Rol','Primario · salida activa'],['AS propio','AS64500 · iBGP con R-SS-BGP02'],['Red pública','198.51.100.0/24'],['eBGP','ISP 3 AS64504 · 192.0.2.16/30']]},
+ {id:'abgp2',k:'r',x:1508,y:538,n:'R-SS-BGP02',g:'base',t:'R-SS-BGP02 · DMZ-OUTSIDE',r:'Salida a Internet del Site Secundario.',rows:[['Rol','Respaldo'],['AS propio','AS64500 · iBGP con R-SS-BGP01'],['Red pública','198.51.100.0/24'],['eBGP','ISP 3 AS64504 · 192.0.2.20/30']]},
+ {id:'nap',k:'r',x:1418,y:690,n:'R-ISP-3',g:'internet',t:'R-ISP-3 · AS64504',r:'ISP 3: salida a Internet del Site Secundario.',rows:[['Enlaces eBGP','192.0.2.16/30 y 192.0.2.20/30'],['Hacia 8.8.4.4','L3 DHCP']]}
 ];
 var P={};N.forEach(function(n){P[n.id]=n});
 
@@ -144,19 +144,19 @@ var LB=[
  ['10.255.0.0/30 · L3 STATIC',1098,282,'middle','inter'],
  ['10.255.0.4/30 · L3 STATIC',1098,380,'middle','inter'],
  ['10.255.1.0/30 · eBGP',712,518,'start','rds'],
- ['AS65010',842,597,'start','rds','k'],
+ ['AS64505',842,597,'start','rds','k'],
  ['192.0.2.0/30 · eBGP',202,616,'end','internet'],
  ['192.0.2.4/30 · eBGP',398,616,'start','internet'],
  ['AS64510',178,694,'end','internet','k'],
  ['AS64511',422,694,'start','internet','k'],
- ['AS64520',322,822,'start','internet','k'],
+ ['AS64503',322,822,'start','internet','k'],
  ['192.0.2.8/30 · eBGP',250,778,'end','internet'],
  ['192.0.2.12/30 · eBGP',350,778,'start','internet'],
  ['L3 DHCP',560,835,'middle','internet'],
  ['Trunk',1416,170,'start','base'],
  ['192.0.2.16/30 · eBGP',1360,616,'end','internet'],
  ['192.0.2.20/30 · eBGP',1473,616,'start','internet'],
- ['AS64530',1448,694,'start','internet','k'],
+ ['AS64504',1448,694,'start','internet','k'],
  ['L3 DHCP',1270,682,'middle','internet']
 ];
 var gB=$('labels'),lbEl=[];
@@ -210,10 +210,10 @@ var MSG={
  none:'El paquete sale de PC-SP-01 y va por el router activo R-SP-S2S01 y la Ruta B (iBGP AS64502) hasta SRV-SS-01. R-SP-S2S02 (Ruta A) queda de respaldo.',
  forti:'Enlace de R-SP-S2S01 con Proveedor B caído. El paquete llega a R-SP-S2S01, no puede seguir, regresa a SW-SP-EDGE01 y sale por el respaldo R-SP-S2S02 y la Ruta A (AS64501) hasta SRV-SS-01.',
  acc:'Ruta A caída. Es la ruta de respaldo: el tráfico sigue por el router activo R-SP-S2S01 y la Ruta B sin cambios, pero ya no hay respaldo disponible.',
- net1:'El paquete sale de PC-SP-01 hacia 8.8.8.8 por el router BGP activo R-SP-BGP01, ISP 1 (AS64510) y Tránsito (AS64520). R-SP-BGP02 e ISP 2 quedan de respaldo.',
+ net1:'El paquete sale de PC-SP-01 hacia 8.8.8.8 por el router BGP activo R-SP-BGP01, ISP 1 (AS64510) y Tránsito (AS64503). R-SP-BGP02 e ISP 2 quedan de respaldo.',
  isp1:'Sesión eBGP de R-SP-BGP01 con ISP 1 caída. El paquete llega a R-SP-BGP01, no puede salir, pasa por iBGP a R-SP-BGP02 y sale por ISP 2 (AS64511) y Tránsito hasta 8.8.8.8.',
  isp2:'Enlace de R-SP-BGP02 con ISP 2 caído. Es el respaldo: la salida a Internet sigue por R-SP-BGP01 e ISP 1 sin cambios, pero ya no hay segundo proveedor.',
- net2:'SRV-SS-01 sale hacia 8.8.4.4 por el router BGP activo R-SS-BGP01 y el primer enlace eBGP con ISP 3 (AS64530). R-SS-BGP02 queda de respaldo.',
+ net2:'SRV-SS-01 sale hacia 8.8.4.4 por el router BGP activo R-SS-BGP01 y el primer enlace eBGP con ISP 3 (AS64504). R-SS-BGP02 queda de respaldo.',
  isp3a:'Primer enlace eBGP con ISP 3 caído. El paquete llega a R-SS-BGP01, no puede salir, pasa por iBGP a R-SS-BGP02 y sale por el segundo enlace con ISP 3 hasta 8.8.4.4.',
  isp3b:'Segundo enlace eBGP con ISP 3 caído. Es el respaldo: la salida sigue por R-SS-BGP01 y el primer enlace sin cambios, pero ya no hay respaldo.'
 };
