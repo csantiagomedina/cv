@@ -72,8 +72,8 @@ var N=[
  {id:'s2s01',k:'r',x:514,y:388,n:'R-SP-S2S01',g:'inter',t:'R-SP-S2S01 · Ruta B',r:'Router de interconexión hacia Proveedor B y hacia el site remoto.',rows:[['Overlay','VTEP · túnel VXLAN VNI 10200 → R-SS-S2S01'],['Segmento','10.255.0.4/30 · L3 estático'],['Proveedor','Proveedor B · iBGP AS64502'],['Site remoto','Gi0/3 · 10.255.1.0/30 · eBGP']]},
  {id:'bgp1',k:'r',x:210,y:533,n:'R-SP-BGP01',g:'base',t:'R-SP-BGP01 · DMZ-OUTSIDE',r:'Salida a Internet del Site Principal hacia ISP 1.',rows:[['Rol','Primario · salida activa'],['AS propio','AS64500 · iBGP con R-SP-BGP02'],['Red pública','203.0.113.0/24'],['eBGP','ISP 1 AS64510 · 192.0.2.0/30']]},
  {id:'bgp2',k:'r',x:390,y:533,n:'R-SP-BGP02',g:'base',t:'R-SP-BGP02 · DMZ-OUTSIDE',r:'Salida a Internet del Site Principal hacia ISP 2.',rows:[['Rol','Respaldo'],['AS propio','AS64500 · iBGP con R-SP-BGP01'],['Red pública','203.0.113.0/24'],['eBGP','ISP 2 AS64511 · 192.0.2.4/30']]},
- {id:'claro',k:'r',x:210,y:690,n:'R-ISP-1',g:'internet',t:'R-ISP-1 · AS64510',r:'ISP local del Site Principal.',rows:[['Hacia el Principal','192.0.2.0/30'],['Hacia Tránsito','192.0.2.8/30 · eBGP']]},
- {id:'lib',k:'r',x:390,y:690,n:'R-ISP-2',g:'internet',t:'R-ISP-2 · AS64511',r:'ISP local del Site Principal.',rows:[['Hacia el Principal','192.0.2.4/30'],['Hacia Tránsito','192.0.2.12/30 · eBGP']]},
+ {id:'claro',k:'r',jn:1,x:210,y:690,n:'R-ISP-1',g:'internet',t:'R-ISP-1 · AS64510',r:'ISP local del Site Principal.',rows:[['Hacia el Principal','192.0.2.0/30'],['Hacia Tránsito','192.0.2.8/30 · eBGP']]},
+ {id:'lib',k:'r',jn:1,x:390,y:690,n:'R-ISP-2',g:'internet',t:'R-ISP-2 · AS64511',r:'ISP local del Site Principal.',rows:[['Hacia el Principal','192.0.2.4/30'],['Hacia Tránsito','192.0.2.12/30 · eBGP']]},
  {id:'cogent',k:'r',x:300,y:843,n:'R-TRANSITO',g:'internet',t:'R-TRANSITO · AS64503',r:'Tránsito al que llegan ISP 1 e ISP 2.',rows:[['Hacia 8.8.8.8','L3 DHCP']]},
  {id:'g8',k:'g',x:815,y:843,n:'8.8.8.8 · 8.8.4.4',tag:'Google DNS',g:'internet',t:'Google DNS · 8.8.8.8 / 8.8.4.4',r:'Destino de prueba en Internet para los dos sites.',rows:[['Site Principal','R-TRANSITO Gi0/0 · L3 DHCP → 8.8.8.8'],['Site Secundario','R-ISP-3 Gi0/0 · L3 DHCP → 8.8.4.4']]},
  {id:'accc',k:'r',x:770,y:290,n:'PROV-A-SP',g:'inter',t:'PROV-A-SP',r:'Proveedor de la Ruta A, lado del Site Principal.',rows:[['Entrega','VLAN 100 (L2) hacia R-SP-S2S02'],['iBGP','AS64501'],['Segmento','10.255.0.0/30']]},
@@ -92,7 +92,7 @@ var N=[
  {id:'aedge',k:'s',l3:1,x:1418,y:388,n:'SW-SS-EDGE01',g:'base',t:'SW-SS-EDGE01 · Switch de borde',r:'Une el firewall, los routers S2S y la DMZ-OUTSIDE del Site Secundario.',rows:[['Conecta a','FW-SS01, R-SS-S2S01/02, R-SS-BGP01/02']]},
  {id:'abgp1',k:'r',x:1328,y:533,n:'R-SS-BGP01',g:'base',t:'R-SS-BGP01 · DMZ-OUTSIDE',r:'Salida a Internet del Site Secundario.',rows:[['Rol','Primario · salida activa'],['AS propio','AS64500 · iBGP con R-SS-BGP02'],['Red pública','198.51.100.0/24'],['eBGP','ISP 3 AS64504 · 192.0.2.16/30']]},
  {id:'abgp2',k:'r',x:1508,y:533,n:'R-SS-BGP02',g:'base',t:'R-SS-BGP02 · DMZ-OUTSIDE',r:'Salida a Internet del Site Secundario.',rows:[['Rol','Respaldo'],['AS propio','AS64500 · iBGP con R-SS-BGP01'],['Red pública','198.51.100.0/24'],['eBGP','ISP 3 AS64504 · 192.0.2.20/30']]},
- {id:'nap',k:'r',x:1418,y:690,n:'R-ISP-3',g:'internet',t:'R-ISP-3 · AS64504',r:'ISP 3: salida a Internet del Site Secundario.',rows:[['Enlaces eBGP','192.0.2.16/30 y 192.0.2.20/30'],['Hacia 8.8.4.4','L3 DHCP']]}
+ {id:'nap',k:'r',jn:1,x:1418,y:690,n:'R-ISP-3',g:'internet',t:'R-ISP-3 · AS64504',r:'ISP 3: salida a Internet del Site Secundario.',rows:[['Enlaces eBGP','192.0.2.16/30 y 192.0.2.20/30'],['Hacia 8.8.4.4','L3 DHCP']]}
 ];
 var P={};N.forEach(function(n){P[n.id]=n});
 
@@ -165,7 +165,8 @@ LB.forEach(function(b){var t=mk('text',{x:b[1],y:b[2],class:'lbl'+(b[5]?' '+b[5]
 /* ---------- iconos ---------- */
 var gN=$('nodes'),ndEl={};
 function icon(n,g){var x=n.x,y=n.y;
- if(n.k==='r'){mk('circle',{cx:x,cy:y,r:24,class:'ic'},g);mk('path',{class:'gl',d:'M'+(x-10)+','+(y-10)+' l7,7 M'+(x-10)+','+(y-10)+' h6 M'+(x-10)+','+(y-10)+' v6 M'+(x+10)+','+(y+10)+' l-7,-7 M'+(x+10)+','+(y+10)+' h-6 M'+(x+10)+','+(y+10)+' v-6 M'+(x+10)+','+(y-10)+' l-7,7 M'+(x-10)+','+(y+10)+' l7,-7'},g)}
+ if(n.k==='r'&&n.jn){mk('circle',{cx:x,cy:y,r:24,class:'ic'},g);mk('circle',{cx:x,cy:y,r:18,class:'gl',style:'opacity:.35'},g);mk('path',{class:'gl',d:'M'+x+','+(y-3)+' v-10 l-4,4 m4,-4 l4,4 M'+x+','+(y+3)+' v10 l-4,-4 m4,4 l4,-4 M'+(x-13)+','+y+' h9 l-4,-4 m4,4 l-4,4 M'+(x+13)+','+y+' h-9 l4,-4 m-4,4 l4,4'},g)}
+ else if(n.k==='r'){mk('circle',{cx:x,cy:y,r:24,class:'ic'},g);mk('path',{class:'gl',d:'M'+(x-10)+','+(y-10)+' l7,7 M'+(x-10)+','+(y-10)+' h6 M'+(x-10)+','+(y-10)+' v6 M'+(x+10)+','+(y+10)+' l-7,-7 M'+(x+10)+','+(y+10)+' h-6 M'+(x+10)+','+(y+10)+' v-6 M'+(x+10)+','+(y-10)+' l-7,7 M'+(x-10)+','+(y+10)+' l7,-7'},g)}
  else if(n.k==='s'&&n.l3){var c=y-5;mk('rect',{x:x-26,y:y-24,width:52,height:48,rx:8,class:'ic'},g);mk('path',{class:'gl',d:'M'+(x+4)+','+c+' h12 l-4,-4 m4,4 l-4,4 M'+(x-4)+','+c+' h-12 l4,-4 m-4,4 l4,4 M'+x+','+(c-4)+' v-10 l-4,4 m4,-4 l4,4 M'+x+','+(c+4)+' v9 l-4,-4 m4,4 l4,-4'},g);for(var i=0;i<5;i++)mk('rect',{x:x-21+i*9,y:y+12,width:6,height:5,rx:1.5,class:'port'},g)}
  else if(n.k==='s'){mk('rect',{x:x-26,y:y-24,width:52,height:48,rx:8,class:'ic'},g);mk('path',{class:'gl',d:'M'+(x-14)+','+(y-8)+' h22 l-5,-5 m5,5 l-5,5 M'+(x+14)+','+(y+8)+' h-22 l5,-5 m-5,5 l5,5'},g)}
  else if(n.k==='f'){mk('rect',{x:x-24,y:y-22,width:48,height:44,rx:7,class:'ic'},g);mk('path',{class:'gl',d:'M'+(x-15)+','+(y-8)+' h30 M'+(x-15)+','+(y+2)+' h30 M'+(x-15)+','+(y+12)+' h30 M'+(x-5)+','+(y-8)+' v10 M'+(x+5)+','+(y+2)+' v10'},g);mk('path',{d:'M'+x+','+(y-19)+' c6,6 7,10 0,15 c-7,-5 -6,-9 0,-15z',style:'fill:#e0650f'},g)}
