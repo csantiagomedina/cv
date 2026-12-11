@@ -248,7 +248,7 @@ function paint(){Object.keys(lkEl).forEach(function(id){var o=lkEl[id],l=o.l;
  /* overlay: el proveedor queda tenue y el túnel visible; al pasar el mouse por el Service Provider se invierte */
  var U=[];UN.forEach(function(id){U.push(lkEl[id].el)});['accc','acca','forc','fora'].forEach(function(id){U.push(ndEl[id].el)});
  lbEl.forEach(function(o){var t=o.el.textContent;if(/^iBGP AS645|^10\.255\.0\./.test(t)){U.push(o.el);if(o.bg)U.push(o.bg)}});U=U.concat(SPU);
- var H=!!(O&&st.hov);U.forEach(function(e){e.classList.toggle('dim',O&&!H)});
+ /* sin mouse el proveedor no se ve nada, igual que las etiquetas VLAN */ var H=!!(O&&st.hov);U.forEach(function(e){e.classList.remove('dim');e.classList.toggle('dim0',O&&!H)});
  lbEl.forEach(function(o){if(/^iBGP AS645/.test(o.el.textContent)){o.el.classList.toggle('dim0',O&&!H);if(o.bg)o.bg.classList.toggle('dim0',O&&!H)}
   /* en la vista de túnel la IP va en el medio del túnel; con el mouse en el Service Provider se ve la VLAN L2 que entrega el proveedor */
   if(/^10\.255\.0\./.test(o.el.textContent)){o.el.classList.toggle('dim0',O);if(o.bg)o.bg.classList.toggle('dim0',O)}});
