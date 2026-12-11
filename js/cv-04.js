@@ -68,18 +68,18 @@ var N=[
  {id:'mgmt',k:'p',x:50,y:255,n:'MGMT-SP',g:'base',t:'MGMT-SP · Gestión',r:'Estación de gestión del firewall.',rows:[['Conecta a','FW-SP01 em0 / em1']]},
  {id:'fw',k:'f',x:300,y:255,n:'FW-SP01',g:'base',t:'FW-SP01 · Firewall',r:'Separa las zonas DNS, Inside y Outside del Site Principal.',rows:[['Hacia el edge','em2 / em3 → Gi3/2, Gi3/3']]},
  {id:'edge',k:'s',l3:1,x:300,y:388,n:'SW-SP-EDGE01',g:'base',t:'SW-SP-EDGE01 · Switch de borde',r:'Une el firewall, los routers S2S y la DMZ-OUTSIDE.',rows:[['Conecta a','FW-SP01, R-SP-S2S01/02, R-SP-BGP01/02']]},
- {id:'s2s02',k:'r',x:514,y:290,n:'R-SP-S2S02',g:'inter',t:'R-SP-S2S02 · Ruta A',r:'Router de interconexión hacia Proveedor A.',rows:[['Overlay','VTEP · túnel VXLAN VNI 10100 → R-SS-S2S02'],['Segmento','10.255.0.0/30 · L3 estático'],['Proveedor','Proveedor A · iBGP AS64501'],['Destino','R-SS-S2S02']]},
- {id:'s2s01',k:'r',x:514,y:388,n:'R-SP-S2S01',g:'inter',t:'R-SP-S2S01 · Ruta B',r:'Router de interconexión hacia Proveedor B y hacia el site remoto.',rows:[['Overlay','VTEP · túnel VXLAN VNI 10200 → R-SS-S2S01'],['Segmento','10.255.0.4/30 · L3 estático'],['Proveedor','Proveedor B · iBGP AS64502'],['Site remoto','Gi0/3 · 10.255.1.0/30 · eBGP']]},
+ {id:'s2s02',k:'r',x:514,y:290,n:'R-SP-S2S02',g:'inter',t:'R-SP-S2S02 · Ruta A',r:'Router de interconexión hacia Proveedor A.',rows:[['Overlay','Túnel VXLAN VNI 10100 del proveedor → R-SS-S2S02'],['Segmento','10.255.0.0/30 · L3 estático'],['Proveedor','Proveedor A · iBGP AS64501'],['Destino','R-SS-S2S02']]},
+ {id:'s2s01',k:'r',x:514,y:388,n:'R-SP-S2S01',g:'inter',t:'R-SP-S2S01 · Ruta B',r:'Router de interconexión hacia Proveedor B y hacia el site remoto.',rows:[['Overlay','Túnel VXLAN VNI 10200 del proveedor → R-SS-S2S01'],['Segmento','10.255.0.4/30 · L3 estático'],['Proveedor','Proveedor B · iBGP AS64502'],['Site remoto','Gi0/3 · 10.255.1.0/30 · eBGP']]},
  {id:'bgp1',k:'r',x:210,y:533,n:'R-SP-BGP01',g:'base',t:'R-SP-BGP01 · DMZ-OUTSIDE',r:'Salida a Internet del Site Principal hacia ISP 1.',rows:[['Rol','Primario · salida activa'],['AS propio','AS64500 · iBGP con R-SP-BGP02'],['Red pública','203.0.113.0/24'],['eBGP','ISP 1 AS64510 · 192.0.2.0/30']]},
  {id:'bgp2',k:'r',x:390,y:533,n:'R-SP-BGP02',g:'base',t:'R-SP-BGP02 · DMZ-OUTSIDE',r:'Salida a Internet del Site Principal hacia ISP 2.',rows:[['Rol','Respaldo'],['AS propio','AS64500 · iBGP con R-SP-BGP01'],['Red pública','203.0.113.0/24'],['eBGP','ISP 2 AS64511 · 192.0.2.4/30']]},
  {id:'claro',k:'r',jn:1,x:210,y:690,n:'R-ISP-1',g:'internet',t:'R-ISP-1 · AS64510',r:'ISP local del Site Principal.',rows:[['Hacia el Principal','192.0.2.0/30'],['Hacia Tránsito','192.0.2.8/30 · eBGP']]},
  {id:'lib',k:'r',jn:1,x:390,y:690,n:'R-ISP-2',g:'internet',t:'R-ISP-2 · AS64511',r:'ISP local del Site Principal.',rows:[['Hacia el Principal','192.0.2.4/30'],['Hacia Tránsito','192.0.2.12/30 · eBGP']]},
  {id:'cogent',k:'r',jn:1,x:300,y:843,n:'R-TRANSITO',g:'internet',t:'R-TRANSITO · AS64503',r:'Tránsito al que llegan ISP 1 e ISP 2.',rows:[['Hacia 8.8.8.8','L3 DHCP']]},
  {id:'g8',k:'g',x:815,y:843,n:'8.8.8.8 · 8.8.4.4',tag:'Google DNS',g:'internet',t:'Google DNS · 8.8.8.8 / 8.8.4.4',r:'Destino de prueba en Internet para los dos sites.',rows:[['Site Principal','R-TRANSITO Gi0/0 · L3 DHCP → 8.8.8.8'],['Site Secundario','R-ISP-3 Gi0/0 · L3 DHCP → 8.8.4.4']]},
- {id:'accc',k:'r',x:770,y:290,n:'PROV-A-SP',g:'inter',t:'PROV-A-SP',r:'Proveedor de la Ruta A, lado del Site Principal.',rows:[['Entrega','VLAN 100 (L2) hacia R-SP-S2S02'],['iBGP','AS64501'],['Segmento','10.255.0.0/30']]},
- {id:'acca',k:'r',x:970,y:290,n:'PROV-A-SS',g:'inter',t:'PROV-A-SS',r:'Proveedor de la Ruta A, lado del Site Secundario.',rows:[['Entrega','VLAN 100 (L2) hacia R-SS-S2S02'],['iBGP','AS64501'],['Segmento','10.255.0.0/30']]},
- {id:'forc',k:'r',x:770,y:388,n:'PROV-B-SP',g:'inter',t:'PROV-B-SP',r:'Proveedor de la Ruta B, lado del Site Principal.',rows:[['Entrega','VLAN 200 (L2) hacia R-SP-S2S01'],['iBGP','AS64502'],['Segmento','10.255.0.4/30']]},
- {id:'fora',k:'r',x:970,y:388,n:'PROV-B-SS',g:'inter',t:'PROV-B-SS',r:'Proveedor de la Ruta B, lado del Site Secundario.',rows:[['Entrega','VLAN 200 (L2) hacia R-SS-S2S01'],['iBGP','AS64502'],['Segmento','10.255.0.4/30']]},
+ {id:'accc',k:'r',x:770,y:290,n:'PROV-A-SP',g:'inter',t:'PROV-A-SP',r:'Proveedor de la Ruta A, lado del Site Principal.',rows:[['Entrega','VLAN 100 (L2) hacia R-SP-S2S02'],['iBGP','AS64501'],['Segmento','10.255.0.0/30'],['VXLAN','VTEP · VNI 10100 · túnel hacia PROV-A-SS']]},
+ {id:'acca',k:'r',x:970,y:290,n:'PROV-A-SS',g:'inter',t:'PROV-A-SS',r:'Proveedor de la Ruta A, lado del Site Secundario.',rows:[['Entrega','VLAN 100 (L2) hacia R-SS-S2S02'],['iBGP','AS64501'],['Segmento','10.255.0.0/30'],['VXLAN','VTEP · VNI 10100 · túnel hacia PROV-A-SP']]},
+ {id:'forc',k:'r',x:770,y:388,n:'PROV-B-SP',g:'inter',t:'PROV-B-SP',r:'Proveedor de la Ruta B, lado del Site Principal.',rows:[['Entrega','VLAN 200 (L2) hacia R-SP-S2S01'],['iBGP','AS64502'],['Segmento','10.255.0.4/30'],['VXLAN','VTEP · VNI 10200 · túnel hacia PROV-B-SS']]},
+ {id:'fora',k:'r',x:970,y:388,n:'PROV-B-SS',g:'inter',t:'PROV-B-SS',r:'Proveedor de la Ruta B, lado del Site Secundario.',rows:[['Entrega','VLAN 200 (L2) hacia R-SS-S2S01'],['iBGP','AS64502'],['Segmento','10.255.0.4/30'],['VXLAN','VTEP · VNI 10200 · túnel hacia PROV-B-SP']]},
  {id:'rds',k:'r',x:876,y:610,n:'R-REM-S2S01',g:'rds',t:'R-REM-S2S01 · AS64505',r:'Router del site remoto, conectado al Site Principal por eBGP.',rows:[['eBGP','10.255.1.0/30 · R-SP-S2S01 Gi0/3'],['LAN','SW-REM-CORE01 → SRV-REM-01']]},
  {id:'rdssw',k:'s',x:942,y:702,n:'SW-REM-CORE01',g:'rds',t:'SW-REM-CORE01',r:'Switch de core del site remoto.',rows:[['Conecta a','R-REM-S2S01 Gi0/0, SRV-REM-01']]},
  {id:'rdssrv',k:'v',x:810,y:702,n:'SRV-REM-01',g:'rds',t:'SRV-REM-01 · Servidor de archivos',r:'Servidor del site remoto.',rows:[['Conecta a','SW-REM-CORE01 Gi3/3']]},
@@ -87,8 +87,8 @@ var N=[
  {id:'acore',k:'s',x:1340,y:100,n:'SW-SS-CORE01',g:'base',t:'SW-SS-CORE01 · Core del datacenter secundario',r:'Switch de core del Site Secundario.',rows:[['Hacia el firewall','Trunk']]},
  {id:'amgmt',k:'p',x:1560,y:255,n:'MGMT-SS',g:'base',t:'MGMT-SS · Gestión',r:'Estación de gestión del firewall secundario.',rows:[['Conecta a','FW-SS01 em0 / em1']]},
  {id:'afw',k:'f',x:1418,y:255,n:'FW-SS01',g:'base',t:'FW-SS01 · Firewall',r:'Separa las zonas DNS, Inside y Outside del Site Secundario.',rows:[['Hacia el edge','em2 / em3 → Gi3/2, Gi3/3'],['Hacia el core','em4 · Trunk']]},
- {id:'as2s02',k:'r',x:1226,y:290,n:'R-SS-S2S02',g:'inter',t:'R-SS-S2S02 · Ruta A',r:'Router de interconexión del Site Secundario hacia Proveedor A.',rows:[['Overlay','VTEP · túnel VXLAN VNI 10100 → R-SP-S2S02'],['Segmento','10.255.0.0/30 · L3 estático'],['Destino','R-SP-S2S02']]},
- {id:'as2s01',k:'r',x:1226,y:388,n:'R-SS-S2S01',g:'inter',t:'R-SS-S2S01 · Ruta B',r:'Router de interconexión del Site Secundario hacia Proveedor B.',rows:[['Overlay','VTEP · túnel VXLAN VNI 10200 → R-SP-S2S01'],['Segmento','10.255.0.4/30 · L3 estático'],['Destino','R-SP-S2S01']]},
+ {id:'as2s02',k:'r',x:1226,y:290,n:'R-SS-S2S02',g:'inter',t:'R-SS-S2S02 · Ruta A',r:'Router de interconexión del Site Secundario hacia Proveedor A.',rows:[['Overlay','Túnel VXLAN VNI 10100 del proveedor → R-SP-S2S02'],['Segmento','10.255.0.0/30 · L3 estático'],['Destino','R-SP-S2S02']]},
+ {id:'as2s01',k:'r',x:1226,y:388,n:'R-SS-S2S01',g:'inter',t:'R-SS-S2S01 · Ruta B',r:'Router de interconexión del Site Secundario hacia Proveedor B.',rows:[['Overlay','Túnel VXLAN VNI 10200 del proveedor → R-SP-S2S01'],['Segmento','10.255.0.4/30 · L3 estático'],['Destino','R-SP-S2S01']]},
  {id:'aedge',k:'s',l3:1,x:1418,y:388,n:'SW-SS-EDGE01',g:'base',t:'SW-SS-EDGE01 · Switch de borde',r:'Une el firewall, los routers S2S y la DMZ-OUTSIDE del Site Secundario.',rows:[['Conecta a','FW-SS01, R-SS-S2S01/02, R-SS-BGP01/02']]},
  {id:'abgp1',k:'r',x:1328,y:533,n:'R-SS-BGP01',g:'base',t:'R-SS-BGP01 · DMZ-OUTSIDE',r:'Salida a Internet del Site Secundario.',rows:[['Rol','Primario · salida activa'],['AS propio','AS64500 · iBGP con R-SS-BGP02'],['Red pública','198.51.100.0/24'],['eBGP','ISP 3 AS64504 · 192.0.2.16/30']]},
  {id:'abgp2',k:'r',x:1508,y:533,n:'R-SS-BGP02',g:'base',t:'R-SS-BGP02 · DMZ-OUTSIDE',r:'Salida a Internet del Site Secundario.',rows:[['Rol','Respaldo'],['AS propio','AS64500 · iBGP con R-SS-BGP01'],['Red pública','198.51.100.0/24'],['eBGP','ISP 3 AS64504 · 192.0.2.20/30']]},
@@ -117,7 +117,7 @@ function pd(l){return 'M'+lpts(l).map(function(q){return q[0]+','+q[1]}).join(' 
 var gL=$('links'),lkEl={};
 LK.forEach(function(l){lkEl[l.id]={el:mk('path',{d:pd(l),class:'link'+(l.tr?' trunk':'')},gL),l:l}});
 /* ---------- túneles VXLAN (overlay) entre los routers S2S de ambos sites ---------- */
-var TUN={A:{a:'s2s02',b:'as2s02',vni:'VNI 10100 · respaldo',ip:'10.255.0.0/30 · L3 STATIC'},B:{a:'s2s01',b:'as2s01',vni:'VNI 10200 · activo',ip:'10.255.0.4/30 · L3 STATIC'}},gTun=mk('g',{class:'tunnels'},gL);
+var TUN={A:{a:'s2s02',b:'as2s02',va:'accc',vb:'acca',vni:'VNI 10100 · respaldo',ip:'10.255.0.0/30 · L3 STATIC'},B:{a:'s2s01',b:'as2s01',va:'forc',vb:'fora',vni:'VNI 10200 · activo',ip:'10.255.0.4/30 · L3 STATIC'}},gTun=mk('g',{class:'tunnels'},gL);
 /* el túnel va recto, por encima del mismo camino del underlay: los routers S2S se ven a un salto */
 function tc(k){var t=TUN[k],a=P[t.a],b=P[t.b];return [[a.x,a.y],[b.x,b.y]]}
 function bez(c,t){return [c[0][0]+(c[1][0]-c[0][0])*t,c[0][1]+(c[1][1]-c[0][1])*t]}
@@ -128,7 +128,8 @@ Object.keys(TUN).forEach(function(k){var c=tc(k),d='M'+c[0]+' L'+c[1],y=c[0][1];
  var lb=mk('text',{x:(c[0][0]+c[1][0])/2,y:y+21,class:'tunl','text-anchor':'middle'},gTun);lb.textContent='VXLAN · '+TUN[k].vni;
  /* direccionamiento IP visible en el medio del túnel */
  var ip=mk('text',{x:(c[0][0]+c[1][0])/2,y:y-11,class:'tunl tunip','text-anchor':'middle'},gTun);ip.textContent=TUN[k].ip;
- [[c[0][0],c[0][1]-36],[c[1][0],c[1][1]-36]].forEach(function(e){var g=mk('g',{class:'vtep'},gTun),x=e[0],yy=e[1];mk('rect',{x:x-16,y:yy-7,width:32,height:13,rx:6.5},g);var tx=mk('text',{x:x,y:yy+2.8},g);tx.textContent='VTEP'})});
+ /* VTEP: lo hacen los equipos del proveedor, no los routers S2S */
+ [P[TUN[k].va],P[TUN[k].vb]].map(function(n){return [n.x,n.y-36]}).forEach(function(e){var g=mk('g',{class:'vtep'},gTun),x=e[0],yy=e[1];mk('rect',{x:x-16,y:yy-7,width:32,height:13,rx:6.5},g);var tx=mk('text',{x:x,y:yy+2.8},g);tx.textContent='VTEP'})});
 
 /* VLAN que entrega el proveedor en cada ruta (se ve al pasar el mouse por el Service Provider) */
 var gVl=mk('g',{class:'vlans'},$('labels'));
@@ -222,7 +223,7 @@ var MSG={
  isp3b:'Segundo enlace eBGP con ISP 3 caído. Es el respaldo: la salida sigue por R-SS-BGP01 y el primer enlace sin cambios, pero ya no hay respaldo.'
 };
 var MSGO={
- none:'Vista lógica: R-SP-S2S01 y R-SS-S2S01 son VTEP y levantan un túnel VXLAN (VNI 10200) sobre el underlay BGP-EVPN del proveedor. Para los routers es un enlace directo: el paquete de PC-SP-01 cruza el túnel hasta SRV-SS-01 sin ver los equipos del proveedor.',
+ none:'Vista lógica: los equipos del proveedor son VTEP y levantan un túnel VXLAN (VNI 10200) sobre su underlay BGP-EVPN. A R-SP-S2S01 y R-SS-S2S01 les entregan un enlace capa 2 puro, como si estuvieran conectados directo: el paquete de PC-SP-01 cruza el túnel hasta SRV-SS-01 sin ver los equipos del proveedor.',
  forti:'Cae el underlay de la Ruta B y el túnel VXLAN VNI 10200 cae con él. El paquete regresa a SW-SP-EDGE01 y entra al túnel de respaldo VNI 10100 entre R-SP-S2S02 y R-SS-S2S02 hasta SRV-SS-01.',
  acc:'Cae el túnel de respaldo VNI 10100 (Ruta A). El tráfico sigue por el túnel activo VNI 10200 entre R-SP-S2S01 y R-SS-S2S01, pero ya no queda respaldo.'};
 var st={view:'ovl',fail:'none',paused:reduce,sel:'pc'},gP=$('packets'),SPEED=210,env,tpos=0,hold=0;
