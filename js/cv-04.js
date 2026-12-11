@@ -14,7 +14,7 @@ var ZD=[
  {f:'--zp',t:'DATACENTER',m:['core','srv']},
  {f:'--zp',t:'GESTIÓN',m:['mgmt'],at:'insp'},
  {f:'--zdmz',t:'OUTSIDE',ta:'middle',m:['bgp1','bgp2'],s:[['AS64500 · iBGP',300,508],['203.0.113.0/24',300,522]]},
- {f:'--zisp',t:'ISP LOCAL',ta:'middle',m:['claro','lib'],x:['AS64510','AS64501']},
+ {f:'--zisp',t:'ISP LOCAL',ta:'middle',m:['claro','lib'],x:['AS64510','AS64511']},
  {f:'--zisp',t:'TRÁNSITO',tb:1,m:['cogent'],x:['AS64503']},
  {f:'--zisp',t:'INTERNET',m:['g8'],ta:'middle',cloud:1},
  {f:'--zsp',m:['accc','acca','forc','fora'],x:['iBGP AS64501','iBGP AS64502'],sp:1},
