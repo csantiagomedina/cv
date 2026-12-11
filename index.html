@@ -1195,7 +1195,7 @@
     <div>
       <p class="eyebrow">Laboratorio GNS3 · Topología interactiva</p>
       <h3 class="ptitle">Conectividad entre sites con alta disponibilidad</h3>
-      <p class="pdesc">La PC-SP-01 del Site Principal envía un paquete al servidor SRV-SS-01 del Site Secundario por el router activo R-SP-S2S01 y la Ruta B (L2EVPN). Si ese enlace falla, el paquete regresa y sale por el respaldo R-SP-S2S02 y la Ruta A. También simula la salida a Internet por eBGP de cada site. Provoca una falla y haz clic en cualquier equipo para ver sus segmentos y sistemas autónomos.</p>
+      <p class="pdesc">Dos sites unidos por L2EVPN con un router activo y uno de respaldo: si cae el enlace activo, el tráfico cambia solo a la otra ruta. Incluye la salida a Internet por eBGP de cada site. Provoca una falla o haz clic en un equipo para ver sus datos.</p>
     </div>
   </div>
 
@@ -1265,7 +1265,7 @@
   <div class="phead"><div>
     <p class="eyebrow">Datacenter · Diagrama interactivo</p>
     <h3 class="ptitle">Conectividad del datacenter con vPC domain y LACP</h3>
-    <p class="pdesc">Una pareja de Cisco Nexus 9000 forma el vPC domain 10, unida por un peer-link de 2×100 Gb y un keepalive por gestión. Cada servidor se conecta a los dos Nexus con un port-channel LACP y ve la pareja como un solo switch lógico. Debajo, HCI-01 y PWR-01 llegan al almacenamiento por dos fabrics SAN, y el Citrix reparte el tráfico entre tres servidores web como reverse proxy. Provoca una falla y mira por dónde sigue el paquete. Haz clic en cualquier equipo para ver sus datos.</p>
+    <p class="pdesc">Dos Nexus 9000 en vPC domain 10 que cada servidor ve como un solo switch por port-channels LACP: si cae un switch o un enlace, el tráfico sigue. Incluye la SAN en dos fabrics y el balanceo Citrix de la granja web. Provoca una falla y mira por dónde sigue el paquete.</p>
   </div></div>
   <div class="dwrap">
   <div class="controls">
@@ -1447,7 +1447,7 @@
 <script src="js/cv-14.js?v=68c5c69a"></script>
 <script src="js/cv-15.js?v=a121bd9b"></script>
 <script src="js/cv-16.js?v=5ecba313"></script>
-<script src="js/cv-17.js?v=cb7ccdb8"></script>
+<script src="js/cv-17.js?v=2c11f9a2"></script>
 <script src="js/cv-18.js?v=ae18944c"></script>
 <script data-goatcounter="https://csantiagomedina.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="js/count.v4.js?v=b9f5c4c0"></script>
 <script src="js/cv-gc.js?v=fa9c50d2"></script>
