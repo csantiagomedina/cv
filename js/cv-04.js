@@ -74,7 +74,7 @@ var N=[
  {id:'bgp2',k:'r',x:390,y:533,n:'R-SP-BGP02',g:'base',t:'R-SP-BGP02 · DMZ-OUTSIDE',r:'Salida a Internet del Site Principal hacia ISP 2.',rows:[['Rol','Respaldo'],['AS propio','AS64500 · iBGP con R-SP-BGP01'],['Red pública','203.0.113.0/24'],['eBGP','ISP 2 AS64511 · 192.0.2.4/30']]},
  {id:'claro',k:'r',jn:1,x:210,y:690,n:'R-ISP-1',g:'internet',t:'R-ISP-1 · AS64510',r:'ISP local del Site Principal.',rows:[['Hacia el Principal','192.0.2.0/30'],['Hacia Tránsito','192.0.2.8/30 · eBGP']]},
  {id:'lib',k:'r',jn:1,x:390,y:690,n:'R-ISP-2',g:'internet',t:'R-ISP-2 · AS64511',r:'ISP local del Site Principal.',rows:[['Hacia el Principal','192.0.2.4/30'],['Hacia Tránsito','192.0.2.12/30 · eBGP']]},
- {id:'cogent',k:'r',x:300,y:843,n:'R-TRANSITO',g:'internet',t:'R-TRANSITO · AS64503',r:'Tránsito al que llegan ISP 1 e ISP 2.',rows:[['Hacia 8.8.8.8','L3 DHCP']]},
+ {id:'cogent',k:'r',jn:1,x:300,y:843,n:'R-TRANSITO',g:'internet',t:'R-TRANSITO · AS64503',r:'Tránsito al que llegan ISP 1 e ISP 2.',rows:[['Hacia 8.8.8.8','L3 DHCP']]},
  {id:'g8',k:'g',x:815,y:843,n:'8.8.8.8 · 8.8.4.4',tag:'Google DNS',g:'internet',t:'Google DNS · 8.8.8.8 / 8.8.4.4',r:'Destino de prueba en Internet para los dos sites.',rows:[['Site Principal','R-TRANSITO Gi0/0 · L3 DHCP → 8.8.8.8'],['Site Secundario','R-ISP-3 Gi0/0 · L3 DHCP → 8.8.4.4']]},
  {id:'accc',k:'r',x:770,y:290,n:'PROV-A-SP',g:'inter',t:'PROV-A-SP',r:'Proveedor de la Ruta A, lado del Site Principal.',rows:[['Entrega','VLAN 100 (L2) hacia R-SP-S2S02'],['iBGP','AS64501'],['Segmento','10.255.0.0/30']]},
  {id:'acca',k:'r',x:970,y:290,n:'PROV-A-SS',g:'inter',t:'PROV-A-SS',r:'Proveedor de la Ruta A, lado del Site Secundario.',rows:[['Entrega','VLAN 100 (L2) hacia R-SS-S2S02'],['iBGP','AS64501'],['Segmento','10.255.0.0/30']]},
