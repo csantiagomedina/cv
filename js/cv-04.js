@@ -26,7 +26,7 @@ var ZD=[
  {f:'--za',t:'OUTSIDE',ta:'middle',m:['abgp1','abgp2'],s:[['AS64500 · iBGP',1418,508],['198.51.100.0/24',1418,522]]},
  {f:'--zisp',t:'ISP 3',ta:'end',m:['nap'],x:['AS64504']}
 ];
-function bgBehind(el,fill,pad){var b=el.getBBox();pad=pad||3;var r=mk('rect',{x:b.x-pad,y:b.y-1,width:b.width+pad*2,height:b.height+2,rx:3,class:'tbg'});el.parentNode.insertBefore(r,el);r.style.fill=fill;return r}
+function bgBehind(el,fill,pad){var b=el.getBBox();pad=pad||3;var r=mk('rect',{x:b.x-pad,y:b.y-1,width:b.width+pad*2,height:b.height+2,rx:3,class:'tbg'});if(el.getAttribute('transform'))r.setAttribute('transform',el.getAttribute('transform'));el.parentNode.insertBefore(r,el);r.style.fill=fill;return r}
 var BX={},SITES=[],SPU=[],SPB=null;function drawZones(){
  N.forEach(function(n){n._bg=bgBehind(n._nm,'var(--card)')});
  lbEl.forEach(function(o){o.bg=bgBehind(o.el,'var(--card)')});
@@ -143,7 +143,7 @@ var LB=[
  ['iBGP AS64502',870,374,'middle','inter','k'],
  ['10.255.0.0/30 · L3 STATIC',1098,282,'middle','inter'],
  ['10.255.0.4/30 · L3 STATIC',1098,380,'middle','inter'],
- ['10.255.1.0/30 · eBGP',712,518,'start','rds'],
+ ['10.255.1.0/30 · eBGP',666.2,493.4,'middle','rds','',36.87],
  ['AS64505',842,614,'start','rds','k'],
  ['192.0.2.0/30 · eBGP',202,616,'end','internet'],
  ['192.0.2.4/30 · eBGP',398,616,'start','internet'],
@@ -160,7 +160,7 @@ var LB=[
  ['L3 DHCP',1270,682,'middle','internet']
 ];
 var gB=$('labels'),lbEl=[];
-LB.forEach(function(b){var t=mk('text',{x:b[1],y:b[2],class:'lbl'+(b[5]?' '+b[5]:''),'text-anchor':b[3]},gB);t.textContent=b[0];lbEl.push({el:t,g:b[4]})});
+LB.forEach(function(b){var t=mk('text',{x:b[1],y:b[2],class:'lbl'+(b[5]?' '+b[5]:''),'text-anchor':b[3]},gB);if(b[6])t.setAttribute('transform','rotate('+b[6]+' '+b[1]+' '+b[2]+')');t.textContent=b[0];lbEl.push({el:t,g:b[4]})});
 
 /* ---------- iconos ---------- */
 var gN=$('nodes'),ndEl={};
