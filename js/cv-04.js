@@ -17,7 +17,7 @@ var ZD=[
  {f:'--zisp',t:'ISP LOCAL',ta:'middle',m:['claro','lib'],x:['AS64510','AS64511']},
  {f:'--zisp',t:'TRÁNSITO',tb:1,m:['cogent'],x:['AS64503']},
  {f:'--zisp',t:'INTERNET',m:['g8'],ta:'middle',cloud:1},
- {f:'--zsp',m:['accc','acca','forc','fora'],x:['iBGP AS64501','iBGP AS64502'],sp:1},
+ {f:'--zsp',m:['accc','acca','forc','fora'],x:['iBGP AS64501','iBGP AS64502'],sp:1,pt:14},
  {f:'--zisp',t:'SITE REMOTO',ta:'middle',m:['rds','rdssw','rdssrv'],x:['AS64505']},
  {f:'--za',t:'DATACENTER',m:['asrv','acore']},
  {f:'--za',t:'INSIDE-S2S',m:['afw','as2s02','as2s01','aedge'],site:['SITE SECUNDARIO','R','amgmt'],key:'inss'},
@@ -36,7 +36,7 @@ var BX={},SITES=[],SPU=[],SPB=null;function drawZones(){
   (z.x||[]).forEach(function(tx){lbEl.forEach(function(o){if(o.el.textContent===tx){els.push(o.el);o.bg.style.fill=fill}})});
   els.forEach(function(e){var b=e.getBBox();x1=Math.min(x1,b.x);y1=Math.min(y1,b.y);x2=Math.max(x2,b.x+b.width);y2=Math.max(y2,b.y+b.height)});
   (z.els||[]).forEach(function(e){bgBehind(e,fill)});
-  var p=z.p||12,top=z.t&&!z.tb?26:0;x1-=p;y1-=p+top;x2+=p;y2+=p+(z.tb?22:0);if(z.at&&BX[z.at])y1=BX[z.at][1];if(z.key)BX[z.key]=[x1,y1,x2,y2];
+  var p=z.p||12,top=z.t&&!z.tb?26:0;x1-=p;y1-=p+top+(z.pt||0);x2+=p;y2+=p+(z.tb?22:0);if(z.at&&BX[z.at])y1=BX[z.at][1];if(z.key)BX[z.key]=[x1,y1,x2,y2];
   var t=null;if(z.t){t=mk('text',{x:0,y:z.tb?y2-10:y1+19,class:'zt','text-anchor':z.ta||'start'},gZt);t.textContent=z.t;
    var need=t.getBBox().width+22;if(need>x2-x1){var dx=(need-(x2-x1))/2;x1-=dx;x2+=dx}
    t.setAttribute('x',z.ta==='end'?x2-10:z.ta==='middle'?(x1+x2)/2:x1+10)}
@@ -47,7 +47,7 @@ var BX={},SITES=[],SPU=[],SPB=null;function drawZones(){
    var df=mk('defs',{},gZr),lg=mk('linearGradient',{id:'cloudg',x1:'0',y1:'0',x2:'0',y2:'1'},df);mk('stop',{offset:'0',style:'stop-color:var(--cl1)'},lg);mk('stop',{offset:'1',style:'stop-color:var(--cl2)'},lg);
    var gFl=$('flows'),cr=mk('path',{d:d,class:'cloud'});gFl.insertBefore(cr,gFl.firstChild);z.m.forEach(function(id){P[id]._bg.style.fill='none'});if(t){t.setAttribute('x',ccx);t.setAttribute('y',gn.y-34);t.classList.add('cloudt')}}
   else{var r=mk('rect',{x:x1,y:y1,width:x2-x1,height:y2-y1,rx:10,class:'zone'},gZr);r.style.fill=fill}
-  if(z.sp){var cx=(x1+x2)/2,a=mk('text',{x:cx,y:y1-12,class:'big','text-anchor':'middle'},gZt);a.textContent='L2EVPN (BGP-EVPN)';
+  if(z.sp){var cx=(x1+x2)/2,a=mk('text',{x:cx,y:y1-20,class:'big','text-anchor':'middle'},gZt);a.textContent='L2EVPN (BGP-EVPN)';
    var b2=mk('text',{x:cx,y:y2+28,class:'big','text-anchor':'middle'},gZt);b2.textContent='SERVICE PROVIDER';SPU=[r];SPB=[x1,y1-34,x2,y2+34]}
   if(z.site)SITES.push({z:z,b:[x1,y1,x2,y2]});
  });
