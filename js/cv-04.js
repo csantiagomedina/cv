@@ -127,9 +127,9 @@ function tpts(k,t0,t1){var c=tc(k);return [bez(c,t0),bez(c,t1)]}
 Object.keys(TUN).forEach(function(k){var c=tc(k),d='M'+c[0]+' L'+c[1],y=c[0][1];
  TUN[k].tube=mk('path',{d:d,class:'tun'},gTun);TUN[k].core=mk('path',{d:d,class:'tunc'},gTun);
  /* enlace que se ve directo: solo el ISP, debajo y en el medio, paralelo al direccionamiento IP */
- var lb=mk('text',{x:(c[0][0]+c[1][0])/2,y:y+21,class:'tunl','text-anchor':'middle'},gTun);lb.textContent=TUN[k].isp;
- /* VXLAN · VNI del lado del proveedor: oculto, sale con el mouse, centrado entre sus dos routers y debajo del iBGP */
- var pa=P[TUN[k].va],pb=P[TUN[k].vb],vx=mk('text',{x:(pa.x+pb.x)/2,y:pa.y+3.5,class:'tunl','text-anchor':'middle'},gVt);vx.textContent='VXLAN · '+TUN[k].vni;
+ var lb=mk('text',{x:(c[0][0]+c[1][0])/2,y:y+21,class:'tunl tunip','text-anchor':'middle'},gTun);lb.textContent=TUN[k].isp;
+ /* VXLAN · VNI del lado del proveedor: oculto, sale con el mouse, centrado entre sus dos routers, debajo de la línea que los une */
+ var pa=P[TUN[k].va],pb=P[TUN[k].vb],vx=mk('text',{x:(pa.x+pb.x)/2,y:pa.y+17,class:'tunl','text-anchor':'middle'},gVt);vx.textContent='VXLAN · '+TUN[k].vni;
  /* direccionamiento IP visible en el medio del túnel */
  var ip=mk('text',{x:(c[0][0]+c[1][0])/2,y:y-11,class:'tunl tunip','text-anchor':'middle'},gTun);ip.textContent=TUN[k].ip;
  /* VTEP: lo hacen los equipos del proveedor, no los routers S2S */
