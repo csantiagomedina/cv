@@ -264,7 +264,7 @@
   .tsvg .tunc{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:10 7;animation:tunflow 1.1s linear infinite}
   .tsvg .tun.failed{stroke:var(--bad)} .tsvg .tunc.failed{stroke:var(--bad);animation:none}
   .tsvg .tunl{fill:var(--accent);font:700 10.5px var(--mono);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
-  .tsvg .vtep rect{fill:var(--accent)} .tsvg .vtep text{fill:var(--card);font:700 8.5px var(--mono);text-anchor:middle}
+  .tsvg .vteps{opacity:0;transition:opacity .25s;pointer-events:none}.vteps.on{opacity:1}.vtep rect{fill:var(--accent)} .tsvg .vtep text{fill:var(--card);font:700 8.5px var(--mono);text-anchor:middle}
   .tsvg .tunip{fill:var(--text);font-size:13px;stroke-width:5px}
   .tsvg{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent} .tsvg ::selection{background:transparent}
   .tsvg .dim0{opacity:0} .tsvg .vlans{opacity:0;transition:opacity .25s;pointer-events:none} .tsvg .vlans.on{opacity:1} .tsvg .vlan{fill:#b45309;font-size:11.5px} :root[data-theme="dark"] .tsvg .vlan{fill:#f59e0b} @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tsvg .vlan{fill:#f59e0b} } .tsvg .tunnels.tdim .tunip{opacity:0}
@@ -1214,8 +1214,8 @@
       <select id="fail" aria-label="Simular falla">
         <optgroup label="Entre sites (L2EVPN)">
           <option value="none">Sin falla</option>
-          <option value="forti">Enlace activo: R-SP-S2S01 – Proveedor B</option>
-          <option value="acc">Ruta de respaldo: Proveedor A</option>
+          <option value="forti">Enlace activo: R-SP-S2S01 – Proveedor A</option>
+          <option value="acc">Ruta de respaldo: Proveedor B</option>
         </optgroup>
         <optgroup label="Internet Site Principal (eBGP)">
           <option value="net1">Sin falla · PC-SP-01 → 8.8.8.8</option>
@@ -1434,7 +1434,7 @@
     </div>
 <script src="js/cv-02.js?v=397ade66"></script>
 <script src="js/cv-03.js?v=c2d0d01d"></script>
-<script src="js/cv-04.js?v=d0731999"></script>
+<script src="js/cv-04.js?v=a9c3174a"></script>
 <script src="js/cv-05.js?v=64b2517c"></script>
 <script src="js/cv-06.js?v=eaf7567f"></script>
 <script src="js/cv-07.js?v=b10668ac"></script>
@@ -1448,7 +1448,7 @@
 <script src="js/cv-14.js?v=68c5c69a"></script>
 <script src="js/cv-15.js?v=a121bd9b"></script>
 <script src="js/cv-16.js?v=5ecba313"></script>
-<script src="js/cv-17.js?v=37ac2020"></script>
+<script src="js/cv-17.js?v=3ab93854"></script>
 <script src="js/cv-18.js?v=ae18944c"></script>
 <script data-goatcounter="https://csantiagomedina.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="js/count.v4.js?v=b9f5c4c0"></script>
 <script src="js/cv-gc.js?v=fa9c50d2"></script>
