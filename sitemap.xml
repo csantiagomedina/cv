@@ -15,7 +15,11 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://csantiagomedina.github.io/cv/"/>
   </url>
   <url>
-    <loc>https://csantiagomedina.github.io/cv/simulador/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://csantiagomedina.github.io/cv/simulador-ccna/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://csantiagomedina.github.io/cv/simulador-linux/</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>

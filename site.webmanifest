@@ -3,7 +3,7 @@
   "name": "CASMITPro",
   "short_name": "CASMITPro",
   "description": "Especialista en Redes, Alta Disponibilidad y Virtualización",
-  "start_url": "/cv/simulador/",
+  "start_url": "/cv/simulador-ccna/",
   "scope": "/cv/",
   "display": "standalone",
   "orientation": "any",
