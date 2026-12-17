@@ -6,7 +6,7 @@
 
 Redes Cisco (Catalyst, Nexus, Meraki), enrutamiento con OSPF y BGP, alta disponibilidad (BFD, HSRP, vPC, GSLB), telefonía IP Cisco (CUCM) y virtualización con Cisco UCS y VMware ESXi.
 
-📄 **Ver CV completo:** 👉 **[csantiagomedina.github.io/cv](https://csantiagomedina.github.io/cv)** · 🌐 [English version](https://csantiagomedina.github.io/cv/?lang=en)
+📄 **Ver CV completo:** 👉 **[portafolio.casmitpro.edu.do](https://portafolio.casmitpro.edu.do/)** · 🌐 [English version](https://portafolio.casmitpro.edu.do/?lang=en)
 
 ![CCNA](https://img.shields.io/badge/CCNA-Certificado-1565c0?style=flat&logo=cisco&logoColor=white)
 ![Cisco](https://img.shields.io/badge/Cisco-1BA0D7?style=flat&logo=cisco&logoColor=white)
