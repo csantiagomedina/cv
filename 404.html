@@ -14,12 +14,13 @@
     'servicios':'servicios','services':'servicios',
     'plataformas':'plataformas','platforms':'plataformas',
     'proyectos':'proyectos','projects':'proyectos'};
+  var base=/github\.io$/i.test(location.hostname)?'/cv/':'/';
   var p=location.pathname.replace(/^\/cv\/?/i,'').replace(/\/+$/,'').split('/')[0]||'';
   try{p=decodeURIComponent(p)}catch(e){}
   p=p.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   var sec=map.hasOwnProperty(p)?map[p]:'';
   var hash=sec?'#'+sec:location.hash;
-  location.replace('/cv/'+location.search+hash);
+  location.replace(base+location.search+hash);
 })();
 </script>
 <meta http-equiv="refresh" content="1; url=/cv/">

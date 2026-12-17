@@ -1,10 +1,10 @@
 {
-  "id": "/cv/",
+  "id": "./",
   "name": "CASMITPro",
   "short_name": "CASMITPro",
   "description": "Especialista en Redes, Alta Disponibilidad y Virtualización",
-  "start_url": "/cv/simulador-ccna/",
-  "scope": "/cv/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0e1116",
@@ -39,7 +39,7 @@
     {
       "name": "Portafolio de Carlos Santiago",
       "short_name": "Portafolio",
-      "url": "/cv/",
+      "url": "./",
       "icons": [
         {
           "src": "icon-192.png?v=2",
