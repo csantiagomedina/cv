@@ -34,9 +34,18 @@
         \"relation\": [\"delegate_permission/common.handle_all_urls\"],
         \"target\": {
             \"namespace\": \"web\",
-            \"site\": \"https://csantiagomedina.github.io\"
+            \"site\": \"https://ccna.casmitpro.edu.do\"
+        }
+    },{
+        \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+        \"target\": {
+            \"namespace\": \"web\",
+            \"site\": \"https://portafolio.casmitpro.edu.do\"
         }
     }]
     
   </string>  
+  <string-array name="additional_trusted_origins">
+    <item>https://portafolio.casmitpro.edu.do</item>
+  </string-array>
 </resources>

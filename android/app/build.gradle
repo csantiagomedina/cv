@@ -23,8 +23,8 @@ plugins {
 
 def twaManifest = [
     applicationId: 'edu.casmitpro.simulador',
-    hostName: 'csantiagomedina.github.io', // The domain being opened in the TWA.
-    launchUrl: '/cv/simulador/?app=1.0.4', // The start path for the TWA. Must be relative to the domain.
+    hostName: 'ccna.casmitpro.edu.do', // The domain being opened in the TWA.
+    launchUrl: '/?app=1.0.5', // The start path for the TWA. Must be relative to the domain.
     name: 'CASMITPro', // The application name.
     launcherName: 'CASMITPro', // The name shown on the Android Launcher.
     themeColor: '#1565C0', // The color used for the status bar.
@@ -40,7 +40,7 @@ def twaManifest = [
     // - short_name: Shorter string used if |name| is too long.
     // - url: Absolute path of the URL to launch the app with (e.g '/create').
     // - icon: Name of the resource in the drawable folder to use as an icon.
-    shortcuts: [[name:'Portafolio de Carlos Santiago', short_name:'Portafolio', url:'https://csantiagomedina.github.io/cv/', icon:'shortcut_0']],
+    shortcuts: [[name:'Portafolio de Carlos Santiago', short_name:'Portafolio', url:'https://portafolio.casmitpro.edu.do/', icon:'shortcut_0']],
     // The duration of fade out animation in milliseconds to be played when removing splash screen.
     splashScreenFadeOutDuration: 300,
     generatorApp: 'PWABuilder', // Application that generated the Android Project
@@ -58,8 +58,8 @@ android {
         applicationId 'edu.casmitpro.simulador'
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 5
-        versionName '1.0.4'
+        versionCode 6
+        versionName '1.0.5'
 
         // The name for the application
         resValue "string", "appName", twaManifest.name
@@ -77,12 +77,12 @@ android {
             // The URL the Web Manifest for the Progressive Web App that the TWA points to. This
             // is used by Chrome OS and Meta Quest to open the Web version of the PWA instead of
             // the TWA, as it will probably give a better user experience for non-mobile devices.
-            resValue "string", "webManifestUrl", 'https://csantiagomedina.github.io/cv/site.webmanifest?v=4'
+            resValue "string", "webManifestUrl", 'https://ccna.casmitpro.edu.do/site.webmanifest'
         
 
         
             // This is used by Meta Quest.
-            resValue "string", "fullScopeUrl", 'https://csantiagomedina.github.io/cv/'
+            resValue "string", "fullScopeUrl", 'https://ccna.casmitpro.edu.do/'
         
 
         

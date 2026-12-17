@@ -92,6 +92,10 @@
                 android:value="@string/launchUrl" />
 
             <meta-data
+                android:name="android.support.customtabs.trusted.ADDITIONAL_TRUSTED_ORIGINS"
+                android:resource="@array/additional_trusted_origins" />
+
+            <meta-data
                 android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR"
                 android:resource="@color/colorPrimary" />
 
@@ -162,7 +166,7 @@
                 <data android:scheme="https"
                     android:host="@string/hostName"
                 
-                    android:pathPrefix="/cv/"
+                    android:pathPrefix="/"
                 
                 />
             </intent-filter>
